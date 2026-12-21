@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#008080">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta property="og:title" content="Mei Mei 95 · comedor asiático · La Paz, B.C.S.">
+<meta property="og:description" content="Detrás de la cortina roja, arriba de made. Mar–Dom 5–11 pm. Reservas 612 379 0611.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<title>Mei Mei 95</title>
+
+<meta name="description" content="Mei Mei · comedor asiático en La Paz, B.C.S. Detrás de la cortina roja, arriba de made. China, Corea, Vietnam y Tailandia a nuestro modo. Mar–Dom 5–11 pm. Reservas 612 379 0611.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+SC:wght@500;900&family=VT323&display=swap">
+</head><body>
+<style>
+/* Layout: a complete 1995 desktop. Green wallpaper, grey bevelled windows with red title bars, Explorer for photos, Notepad for menus, Minesweeper and Solitaire, taskbar with Start and clock. Mobile: windows go full width. */
+:root{
+  --desk:#008080; --chrome:#c0c0c0; --hi:#fff; --lo:#808080; --dk:#000; --face2:#dfdfdf;
+  --title:#e41f28; --title2:#8f0d14; --tfg:#fff9e6;
+  --paper:#fff9e6; --ink:#151511; --yellow:#f8db21; --red:#e41f28; --blue:#039cca; --green:#006d4d; --sel:#000080;
+  --ui:'DotGothic16','MS Sans Serif','Microsoft Sans Serif',Tahoma,sans-serif;
+  --cn:'Noto Sans SC','PingFang SC','Heiti SC','Microsoft YaHei',sans-serif;
+  --lcd:'VT323',monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.35;overflow:hidden;-webkit-font-smoothing:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9000;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#desk{position:fixed;inset:0;bottom:36px;overflow:hidden;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><text x='12' y='70' font-family='sans-serif' font-size='56' font-weight='900' fill='%23ffffff' fill-opacity='0.045'>妹</text></svg>") 0 0/120px 120px,var(--desk);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+#brand{position:absolute;right:22px;bottom:16px;width:170px;text-align:center;pointer-events:none;z-index:0;color:var(--paper);font:13px var(--ui);text-shadow:1px 1px 0 #000}
+#brand img{width:170px;display:block;margin:0 auto 4px;image-rendering:pixelated;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+#brand b{display:block;font:900 15px var(--cn);letter-spacing:3px}
+@media (max-width:640px){#brand{width:110px;right:10px;bottom:8px}#brand img{width:110px}#brand b{font-size:12px}}
+#tray img{height:16px;image-rendering:pixelated}
+#tray #snd{background:none;border:0;font-size:15px;cursor:pointer;padding:0 2px;line-height:1}
+/* MeiAmp — layout clásico de reproductor del 97: ventana principal 275x116 (x1.3), ecualizador y lista aparte */
+.wa{background:#282833;background-image:linear-gradient(180deg,#30303c,#20202a);padding:0;width:358px;color:#dfe0d8;font:12px var(--ui);user-select:none}
+#w-amp,#w-eq,#w-pl{min-width:0;padding:0;background:#1c1c24;box-shadow:0 0 0 1px #000,6px 6px 0 rgba(0,0,0,.28)}
+#w-amp .tb,#w-eq .tb,#w-pl .tb{background:linear-gradient(90deg,#1b1b2a,#3b3b52 40%,#1b1b2a);color:#c9c9c9;font:700 11px var(--ui);letter-spacing:2px;justify-content:center;min-height:16px;padding:1px 4px;position:relative}
+.win:not(.active)#w-amp .tb,.win:not(.active)#w-eq .tb,.win:not(.active)#w-pl .tb{background:#2a2a36;color:#8a8a8a}
+#w-amp .tb .cn,#w-eq .tb .cn,#w-pl .tb .cn{position:absolute;left:4px;top:0;font:900 13px var(--cn);color:#f8db21;background:none;padding:0;box-shadow:none}
+#w-amp .tb .t,#w-eq .tb .t,#w-pl .tb .t{flex:0 1 auto}
+#w-amp .tb button,#w-eq .tb button,#w-pl .tb button{width:12px;height:12px;min-width:0;font-size:10px;line-height:1;background:#3b3b52;color:#ddd;box-shadow:inset 1px 1px 0 #6b6b88,inset -1px -1px 0 #000;position:absolute;top:2px}
+#w-amp .tb [data-min],#w-eq .tb [data-min],#w-pl .tb [data-min]{right:18px}#w-amp .tb [data-close],#w-eq .tb [data-close],#w-pl .tb [data-close]{right:3px}
+.wa .main{position:relative;height:122px;background:linear-gradient(180deg,#30303c,#23232c 60%,#2a2a35);box-shadow:inset 1px 1px 0 #4a4a60,inset -1px -1px 0 #000}
+.wa .lcd{position:absolute;left:28px;top:8px;width:104px;height:28px;background:#000;box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #4a4a4a;color:#00ff21;font:30px/26px var(--lcd);letter-spacing:1px;text-align:right;padding-right:4px;text-shadow:0 0 5px rgba(0,255,33,.45)}
+.wa .st{position:absolute;left:12px;top:10px;width:14px;height:14px;color:#00ff21;font:12px/14px var(--ui)}
+.wa .vis{position:absolute;left:138px;top:8px;width:208px;height:28px;background:#000;image-rendering:pixelated;box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #4a4a4a}
+.wa .marq{position:absolute;left:12px;top:42px;width:334px;height:16px;background:#000;overflow:hidden;white-space:nowrap;color:#00ff21;font:13px/16px var(--ui);box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #4a4a4a}
+.wa .marq span{display:inline-block;padding-left:100%;animation:marq 16s linear infinite}
+@keyframes marq{to{transform:translateX(-100%)}}
+.wa .meta{position:absolute;left:12px;top:62px;display:flex;gap:6px;align-items:center;color:#00ff21;font:12px var(--ui)}
+.wa .meta b{background:#000;padding:1px 4px;min-width:34px;text-align:center;font-weight:400;box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #4a4a4a}
+.wa .meta i{font-style:normal;color:#8a8a8a}.wa .meta i.on{color:#00ff21}
+.wa .mini{position:absolute;right:12px;top:60px;display:flex;gap:3px}
+.wa .mini button,.wa .tr button,.wa .tog button{font:700 10px var(--ui);color:#ddd;background:linear-gradient(180deg,#4a4a62,#2c2c3a);border:0;box-shadow:inset 1px 1px 0 #6f6f90,inset -1px -1px 0 #000;cursor:pointer;padding:0;letter-spacing:1px}
+.wa .mini button{width:30px;height:14px}.wa .mini button.on{color:#f8db21;box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #6f6f90}
+.wa .sl{position:absolute;top:82px;height:10px;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,#1e6b1e,#9c9c00 55%,#a01a1a);box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #4a4a4a;margin:0}
+.wa .sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:12px;background:linear-gradient(180deg,#6a6a88,#3a3a4e);box-shadow:inset 1px 1px 0 #9a9ab8,inset -1px -1px 0 #000;cursor:pointer}
+.wa .sl.vol{left:112px;width:92px}.wa .sl.bal{left:212px;width:44px;background:linear-gradient(90deg,#a01a1a,#1e6b1e 50%,#a01a1a)}
+.wa .seek{position:absolute;left:12px;top:96px;width:334px;height:8px;-webkit-appearance:none;appearance:none;background:#000;box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #4a4a4a;margin:0}
+.wa .seek::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:10px;background:linear-gradient(180deg,#6a6a88,#3a3a4e);box-shadow:inset 1px 1px 0 #9a9ab8,inset -1px -1px 0 #000;cursor:pointer}
+.wa .tr{position:absolute;left:12px;top:108px;display:flex;gap:1px}
+.wa .tr button{width:30px;height:16px;font-size:11px}.wa .tr button.ej{width:26px;margin-left:5px}
+.wa .tog{position:absolute;right:12px;top:108px;display:flex;gap:3px}.wa .tog button{height:16px;padding:0 6px}.wa .tog button.on{color:#f8db21}
+.wa .main{height:128px}
+/* EQ */
+.eq{background:linear-gradient(180deg,#30303c,#23232c);padding:8px 10px;width:358px;display:flex;gap:6px;align-items:flex-end;box-shadow:inset 1px 1px 0 #4a4a60,inset -1px -1px 0 #000}
+.eq .band{display:flex;flex-direction:column;align-items:center;gap:3px;font:10px var(--ui);color:#00ff21}
+.eq .band input{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:12px;height:64px;background:linear-gradient(180deg,#a01a1a,#9c9c00 50%,#1e6b1e);box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #4a4a4a;margin:0}
+.eq .band input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:10px;background:linear-gradient(180deg,#6a6a88,#3a3a4e);box-shadow:inset 1px 1px 0 #9a9ab8,inset -1px -1px 0 #000}
+.eq .pre{margin-right:8px}.eq .pre b{font:700 10px var(--ui);color:#ddd;display:block;margin-bottom:4px}
+/* playlist */
+.pl{background:#000;width:358px;color:#00ff21;font:13px var(--ui);box-shadow:inset 1px 1px 0 #4a4a60,inset -1px -1px 0 #000}
+.pl .list{padding:3px 2px;max-height:150px;overflow:auto}
+.pl .list div{padding:1px 4px;display:flex;justify-content:space-between;gap:8px;cursor:pointer;white-space:nowrap}
+.pl .list div.on{background:#0000c6;color:#fff}.pl .list a{color:#f8db21;text-decoration:none}
+.pl .foot{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;background:linear-gradient(180deg,#30303c,#23232c);color:#ddd;font:10px var(--ui);letter-spacing:1px}
+.pl .foot button{font:700 10px var(--ui);color:#ddd;background:linear-gradient(180deg,#4a4a62,#2c2c3a);border:0;box-shadow:inset 1px 1px 0 #6f6f90,inset -1px -1px 0 #000;padding:2px 6px;cursor:pointer}
+@media (max-width:640px){.wa,.eq,.pl{width:100%}.wa .vis{width:calc(100% - 140px)}.wa .marq,.wa .seek{width:calc(100% - 24px)}}
+#boot button{font:16px var(--ui);padding:8px 18px;background:var(--chrome);border:0;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;cursor:pointer;display:none}
+#boot.ready button{display:block}#boot.ready .pb{display:none}
+#boot small{font-size:12px;color:#888}
+/* bevels */
+.out{box-shadow:inset -1px -1px 0 var(--dk),inset 1px 1px 0 var(--hi),inset -2px -2px 0 var(--lo),inset 2px 2px 0 var(--face2)}
+.in{box-shadow:inset 1px 1px 0 var(--lo),inset -1px -1px 0 var(--hi),inset 2px 2px 0 var(--dk),inset -2px -2px 0 var(--face2)}
+.in1{box-shadow:inset 1px 1px 0 var(--lo),inset -1px -1px 0 var(--hi)}
+.btn{font:15px var(--ui);padding:5px 14px;background:var(--chrome);color:#000;border:0;box-shadow:inset -1px -1px 0 var(--dk),inset 1px 1px 0 var(--hi),inset -2px -2px 0 var(--lo),inset 2px 2px 0 var(--face2);cursor:pointer;min-width:90px;text-decoration:none;display:inline-block;text-align:center}
+.btn:active,.btn.down{box-shadow:inset 1px 1px 0 var(--dk),inset -1px -1px 0 var(--hi),inset 2px 2px 0 var(--lo);padding:6px 13px 4px 15px}
+.btn.primary{outline:1px solid #000;outline-offset:-4px}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.btn.sm{min-width:0;padding:2px 8px;font-size:14px}
+
+/* icons */
+.icons{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:10px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);gap:6px 2px;z-index:1}
+.icon{width:86px;padding:4px 2px;background:none;border:1px dotted transparent;color:var(--paper);font:13px/1.15 var(--ui);text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:1px 1px 0 #000}
+.icon:focus-visible,.icon:hover{border-color:var(--paper);background:rgba(0,0,128,.35)}
+.icon svg{width:34px;height:34px;shape-rendering:crispEdges}
+
+/* windows */
+.win{position:absolute;min-width:240px;background:var(--chrome);padding:3px;display:none;flex-direction:column;z-index:10;box-shadow:inset -1px -1px 0 var(--dk),inset 1px 1px 0 var(--hi),inset -2px -2px 0 var(--lo),inset 2px 2px 0 var(--face2),6px 6px 0 rgba(0,0,0,.28)}
+.win.open{display:flex}.win.active{z-index:20}
+.tb{display:flex;align-items:center;gap:6px;padding:2px 3px;background:linear-gradient(90deg,var(--title),var(--title2));color:var(--tfg);font:15px var(--ui);user-select:none;cursor:move;min-height:22px}
+.win:not(.active) .tb{background:linear-gradient(90deg,#808080,#a8a8a8);color:#e6e6e6}
+.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .cn{font-family:var(--cn);font-weight:900;font-size:13px}
+.tb button{width:18px;height:16px;padding:0;font:11px/1 var(--ui);background:var(--chrome);color:#000;border:0;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080;cursor:pointer}
+.tb button:active{box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #fff}
+.menubar{display:flex;gap:2px;padding:2px 4px;font-size:14px}
+.menubar span{padding:1px 6px;cursor:default}.menubar span u{text-decoration:underline}.menubar span:hover{background:var(--sel);color:#fff}
+.body{padding:10px;background:var(--paper);box-shadow:inset 1px 1px 0 var(--lo),inset -1px -1px 0 var(--hi);overflow:auto;max-height:min(72vh,600px);min-width:0}
+.body.grey{background:var(--chrome);box-shadow:none}
+.body.white{background:#fff}
+.status{display:flex;gap:4px;padding:3px 2px 1px;font-size:13px}
+.status span{flex:1;padding:2px 6px;box-shadow:inset 1px 1px 0 var(--lo),inset -1px -1px 0 var(--hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+h1,h2,h3{margin:0 0 8px;font-weight:400}
+h1{font:900 26px/1.1 var(--cn);color:var(--red)}
+h2{font:900 20px/1.15 var(--cn)}
+h3{font:15px var(--ui);text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-top:14px}
+p{margin:0 0 10px;max-width:62ch}
+a{color:#0000aa}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.field{display:grid;gap:4px;margin:0 0 10px}
+label{font-size:14px}
+input,select,textarea{font:15px var(--ui);padding:5px 6px;background:#fff;border:0;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff,inset 2px 2px 0 #000,inset -2px -2px 0 #dfdfdf;width:100%;max-width:100%}
+textarea{min-height:90px}
+.sunken{background:#fff;padding:8px;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff,inset 2px 2px 0 #000,inset -2px -2px 0 #dfdfdf}
+fieldset{border:0;padding:8px 10px;margin:0 0 10px;box-shadow:inset -1px -1px 0 #fff,inset 1px 1px 0 #808080,inset -2px -2px 0 #808080,inset 2px 2px 0 #fff}
+legend{padding:0 4px;font-size:14px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0}.chk input{width:auto;box-shadow:none}
+
+/* notepad */
+.np{font:15px/1.5 var(--ui);white-space:pre-wrap;background:#fff;padding:10px 12px;min-height:200px}
+.np .cat{font:900 17px var(--cn);color:#fff;background:var(--red);display:inline-block;padding:1px 8px;margin:14px 0 6px}
+.np .it{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:4px 0;border-bottom:1px dotted #bbb;white-space:normal}
+.np .it b{font-weight:400;text-transform:uppercase;letter-spacing:.3px;grid-column:1}
+.np .it i{font:900 14px var(--cn);font-style:normal;color:var(--green);grid-column:1}
+.np .it small{grid-column:1;color:#555;font-size:13px}
+.np .it .p{font-family:var(--lcd);font-size:21px;line-height:1;grid-row:1/4;grid-column:2;align-self:center;font-variant-numeric:tabular-nums}
+.np .sub{font-size:13px;color:#555;white-space:normal}
+
+/* explorer */
+.xbar{display:flex;align-items:center;gap:4px;padding:3px 4px;border-bottom:1px solid var(--lo);font-size:14px;flex-wrap:wrap}
+.xbar .btn{min-width:0;padding:3px 8px;font-size:14px}
+.xbar .addr{flex:1;min-width:120px;background:#fff;padding:3px 6px;font:14px var(--ui);box-shadow:inset 1px 1px 0 var(--lo),inset -1px -1px 0 var(--hi),inset 2px 2px 0 var(--dk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,88px);gap:8px 4px;padding:8px;background:#fff;min-height:220px;align-content:start}
+.xi{width:86px;padding:4px 2px;background:none;border:1px dotted transparent;font:13px/1.15 var(--ui);text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#000}
+.xi:hover,.xi:focus-visible{border-color:#000}
+.xi.sel{background:var(--sel);color:#fff}
+.xi svg{width:34px;height:34px;shape-rendering:crispEdges}
+.xi .th{width:60px;height:46px;object-fit:cover;box-shadow:0 0 0 1px #888;background:#ddd}
+.xi span{display:block;word-break:break-word}
+.xtree{display:none;width:160px;background:#fff;padding:6px 4px;font-size:13px;border-right:1px solid var(--lo);overflow:auto}
+.xtree div{padding:2px 4px;cursor:pointer;white-space:nowrap}
+.xtree div.on{background:var(--sel);color:#fff}
+.xmain{display:flex;background:#fff;box-shadow:inset 1px 1px 0 var(--lo),inset -1px -1px 0 var(--hi);max-height:min(60vh,460px);overflow:auto}
+.xmain>.xgrid{flex:1}
+@media (min-width:700px){.xtree{display:block}}
+
+/* viewer / developed photo */
+.viewer{background:#555;padding:14px;display:flex;align-items:center;justify-content:center;min-height:200px}
+.foto{position:relative;margin:0;background:#f7efdc;padding:8px 8px 8px;box-shadow:2px 3px 0 rgba(0,0,0,.45);display:block;max-width:100%}
+.foto .im{position:relative;overflow:hidden;background:#222;max-width:100%}
+.foto img{display:block;width:102%;margin:-1%;max-height:min(56vh,440px);object-fit:contain;filter:var(--f,sepia(.22) contrast(1.12) saturate(1.35) hue-rotate(-6deg))}
+.foto .im::before{content:"";position:absolute;inset:0;background:var(--leak,radial-gradient(360px circle at 0% 0%,rgba(248,219,33,.55),rgba(255,255,255,0) 60%),radial-gradient(260px circle at 100% 90%,rgba(228,31,40,.5),rgba(255,255,255,0) 60%));mix-blend-mode:overlay;pointer-events:none}
+.foto .im::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"),radial-gradient(ellipse at center,transparent 55%,rgba(20,10,0,.55));mix-blend-mode:multiply;pointer-events:none;opacity:.9}
+.foto .stamp{position:absolute;right:10px;bottom:8px;font:17px var(--lcd);color:#ff9d2e;text-shadow:0 0 4px #ff6a00,0 0 1px #fff;letter-spacing:1px;z-index:2;white-space:nowrap}
+.foto figcaption{padding:8px 2px 0;font:13px var(--ui);color:#333;display:flex;justify-content:space-between;gap:10px}
+.foto figcaption i{font:900 13px var(--cn);font-style:normal;color:var(--red)}
+.mode-chungking .foto img{--f:contrast(1.25) saturate(1.5) hue-rotate(-18deg) brightness(.95)}
+.mode-chungking .foto .im::before{--leak:radial-gradient(400px circle at 10% 100%,rgba(3,156,202,.7),rgba(255,255,255,0) 60%),radial-gradient(300px circle at 90% 0%,rgba(0,255,120,.45),rgba(255,255,255,0) 60%)}
+.mode-mood .foto img{--f:sepia(.35) contrast(1.2) saturate(1.2) hue-rotate(-12deg) brightness(.9)}
+.mode-mood .foto .im::before{--leak:radial-gradient(400px circle at 50% 100%,rgba(228,31,40,.75),rgba(255,255,255,0) 65%),radial-gradient(240px circle at 100% 0%,rgba(248,219,33,.5),rgba(255,255,255,0) 60%)}
+.mode-days .foto img{--f:grayscale(.85) contrast(1.3) sepia(.2) brightness(.95)}
+.mode-days .foto .im::before{--leak:radial-gradient(400px circle at 0% 0%,rgba(0,109,77,.55),rgba(255,255,255,0) 60%)}
+@media (prefers-reduced-motion:no-preference){.foto:hover img{animation:step .9s steps(3) infinite alternate}@keyframes step{from{filter:var(--f) blur(0)}to{filter:var(--f) blur(1.2px)}}}
+
+/* family */
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fam .c{background:#fff;padding:10px;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff,inset 2px 2px 0 #000,inset -2px -2px 0 #dfdfdf;font-size:14px}
+.fam .c b{display:block;font-size:17px;margin-bottom:4px}.fam .c.me{background:var(--yellow)}
+.tag{display:inline-block;background:var(--red);color:var(--paper);font-size:12px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.apps a{display:block;padding:14px 6px;text-align:center;font:700 16px var(--ui);text-decoration:none;color:#000;background:#fff;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf}
+.apps a small{display:block;font-weight:400;font-size:12px;color:#555}
+
+/* minesweeper */
+.ms{background:var(--chrome);padding:6px;display:inline-block}
+.ms .top{display:flex;justify-content:space-between;align-items:center;padding:5px;margin-bottom:6px;box-shadow:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+.ms .lcd{font:28px/1 var(--lcd);color:#f00;background:#000;padding:1px 3px;min-width:52px;text-align:right;letter-spacing:1px;box-shadow:inset 1px 1px 0 var(--lo)}
+.ms .face{width:26px;height:26px;font-size:17px;line-height:1;padding:0;background:var(--chrome);border:0;box-shadow:inset -1px -1px 0 var(--dk),inset 1px 1px 0 var(--hi),inset -2px -2px 0 var(--lo),inset 2px 2px 0 var(--face2);cursor:pointer}
+.ms .face:active{box-shadow:inset 1px 1px 0 var(--dk)}
+.ms .grid{display:grid;box-shadow:inset 3px 3px 0 var(--lo),inset -3px -3px 0 var(--hi);padding:3px;user-select:none;touch-action:manipulation}
+.ms .c{width:20px;height:20px;font:700 14px/20px var(--ui);text-align:center;background:var(--chrome);box-shadow:inset -2px -2px 0 var(--lo),inset 2px 2px 0 var(--hi);cursor:default;padding:0;border:0;color:#000}
+.ms .c.o{box-shadow:inset 1px 1px 0 var(--lo);background:#c0c0c0}
+.ms .c.m{background:#f00}
+.ms .n1{color:#0000ff}.ms .n2{color:#008000}.ms .n3{color:#ff0000}.ms .n4{color:#000080}.ms .n5{color:#800000}.ms .n6{color:#008080}.ms .n7{color:#000}.ms .n8{color:#808080}
+.ms .f{font-size:13px}
+@media (max-width:640px){.ms .c{width:26px;height:26px;line-height:26px}}
+
+/* solitaire */
+.sol{background:#008000;padding:10px;min-height:380px;position:relative;user-select:none;touch-action:none}
+.sol .rowtop{display:flex;gap:8px;margin-bottom:14px}
+.sol .tab{display:flex;gap:8px}
+.sol .slot{width:52px;height:72px;box-shadow:inset 1px 1px 0 rgba(0,0,0,.6),inset -1px -1px 0 rgba(255,255,255,.3);position:relative;flex:none}
+.sol .slot.sp{margin-left:auto}
+.sol .pile{width:52px;position:relative;flex:none;min-height:72px}
+.card{position:absolute;left:0;top:0;width:52px;height:72px;background:#fff;border:1px solid #000;border-radius:3px;font:700 15px/1 var(--ui);padding:2px 3px;cursor:pointer;box-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.card.r{color:#d00}.card.b{color:#000}
+.card .s{position:absolute;right:3px;bottom:2px;font-size:22px}
+.card .s2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;opacity:.9}
+.card.back{background:#0000aa repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 2px,transparent 2px 6px);color:transparent}
+.card.back::after{content:"妹";position:absolute;inset:0;display:grid;place-items:center;font:900 22px var(--cn);color:#f8db21}
+.card.drag{z-index:999;pointer-events:none;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.sol .fly{position:absolute;z-index:1000;pointer-events:none}
+@media (max-width:640px){.sol{padding:8px 4px}.sol .slot,.sol .pile,.card{width:40px}.sol .slot,.card{height:58px}.sol .tab,.sol .rowtop{gap:3px}.card{font-size:13px}}
+
+/* media player */
+.mp{background:#000;display:flex;align-items:center;justify-content:center;min-height:200px}
+.mp video,.mp img{max-width:100%;max-height:min(60vh,420px);display:block}
+.mpctl{display:flex;gap:4px;padding:4px;align-items:center}
+.mpctl .btn{min-width:0;padding:2px 10px}
+.mpctl .seek{flex:1;height:14px;box-shadow:inset 1px 1px 0 var(--lo),inset -1px -1px 0 var(--hi),inset 2px 2px 0 var(--dk);background:#fff;position:relative}
+.mpctl .seek i{position:absolute;left:0;top:2px;bottom:2px;width:0;background:var(--sel)}
+
+/* taskbar */
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--chrome);box-shadow:inset 0 1px 0 #fff,inset 0 2px 0 #dfdfdf;display:flex;align-items:center;gap:4px;padding:3px 4px;padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px));padding-bottom:calc(3px + env(safe-area-inset-bottom,0px));z-index:100;height:calc(36px + env(safe-area-inset-bottom,0px))}
+#start{display:flex;align-items:center;gap:6px;font:700 15px var(--ui);padding:2px 8px;height:28px;background:var(--chrome);border:0;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;cursor:pointer}
+#start img{height:18px}
+#start.on{box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #fff,inset 2px 2px 0 #808080}
+#tasks{flex:1;display:flex;gap:3px;overflow:hidden;min-width:0}
+#tasks button{font:14px var(--ui);height:28px;padding:0 8px;background:var(--chrome);border:0;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;flex:0 1 auto}
+#tasks button.on{box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #fff;background:#d8d8d8}
+#tray{display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;font:18px var(--lcd);font-variant-numeric:tabular-nums}
+#tray .lang{font:13px var(--ui);cursor:pointer;background:none;border:0;padding:0 2px}
+#tray .lang.on{text-decoration:underline;font-weight:700}
+#smenu{position:fixed;left:max(2px,env(safe-area-inset-left,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px));width:214px;background:var(--chrome);box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;display:none;z-index:9100;padding:2px}
+#smenu.on{display:flex}
+#smenu .side{width:22px;background:linear-gradient(180deg,var(--title2),var(--title));color:var(--paper);writing-mode:vertical-rl;transform:rotate(180deg);font:700 15px var(--ui);letter-spacing:1px;padding:8px 1px;display:flex;align-items:center;gap:6px;flex-shrink:0}
+#smenu .side b{font:900 15px var(--cn);letter-spacing:3px}
+#smenu ul{list-style:none;margin:0;padding:1px 0;flex:1;position:relative}
+#smenu li{padding:4px 22px 4px 6px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;position:relative;white-space:nowrap}
+#smenu li>svg,#smenu li>img{width:24px;height:24px;flex-shrink:0;shape-rendering:crispEdges}
+#smenu ul ul li>svg{width:16px;height:16px}
+#smenu li:hover,#smenu li:focus-visible,#smenu li.on{background:var(--sel);color:#fff;outline:0}
+#smenu li.sep{height:0;padding:0;margin:2px 2px;border-top:1px solid #808080;border-bottom:1px solid #fff}
+#smenu li.m::after{content:"";position:absolute;right:6px;top:50%;margin-top:-4px;border:4px solid transparent;border-left:5px solid #000}
+#smenu li.m:hover::after,#smenu li.m.on::after{border-left-color:#fff}
+#smenu li.m>ul{display:none;position:absolute;left:calc(100% - 3px);top:-3px;background:var(--chrome);min-width:170px;padding:2px;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;z-index:2}
+#smenu li.m:hover>ul,#smenu li.m.on>ul{display:block}
+#smenu li.m>ul li{font-size:14px;padding:3px 22px 3px 6px}
+#smenu li.m>ul li.m>ul{left:calc(100% - 3px)}
+#smenu li u{text-decoration:underline}
+@media (max-width:640px){#smenu{width:200px}#smenu li.m>ul{position:static;display:none;box-shadow:none;background:#d8d8d8;margin:2px -22px 0 -6px;padding-left:26px}#smenu li.m.on>ul{display:block}#smenu li.m:hover>ul{display:none}#smenu li.m.on:hover>ul{display:block}}
+/* context menu */
+#ctx{position:fixed;display:none;z-index:9200;background:var(--chrome);box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;padding:2px;min-width:160px;list-style:none;margin:0}
+#ctx.on{display:block}#ctx li{padding:3px 20px 3px 18px;font-size:14px;cursor:pointer}#ctx li:hover{background:var(--sel);color:#fff}#ctx li.sep{height:0;padding:0;margin:2px;border-top:1px solid #808080;border-bottom:1px solid #fff}
+/* MS-DOS */
+.dos{background:#000;color:#c0c0c0;font:16px/1.25 var(--lcd);padding:6px 8px;min-height:260px;max-height:60vh;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.dos input{background:#000;color:#c0c0c0;border:0;outline:0;font:16px var(--lcd);width:70%}
+.dos .cur{display:inline-block;width:9px;height:3px;background:#c0c0c0;vertical-align:bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* run dialog / shutdown */
+.run{display:flex;gap:10px;align-items:flex-start}.run input[type=text]{flex:1;font:15px var(--ui);padding:3px 4px;border:0;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff,inset 2px 2px 0 #000;background:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:15px}
+.welcome{display:flex;gap:12px;align-items:flex-start}.welcome .wl{flex:1;min-width:0}.welcome .wr{display:flex;flex-direction:column;gap:6px;flex-shrink:0}.welcome .wr .btn{min-width:110px}.wlogo{width:180px;display:block;margin:0 0 8px}.wtag{margin:0 0 10px;font-size:15px}
+@media (max-width:640px){.welcome{flex-direction:column}.welcome .wr{flex-direction:row;flex-wrap:wrap}.welcome .wr .btn{min-width:0;flex:1 1 40%}}
+.tipbox{display:flex;gap:12px;align-items:flex-start;background:#fff9e6;padding:10px;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff,inset 2px 2px 0 #000}
+.tipbox .bulb{width:34px;height:34px;flex-shrink:0}
+#boot .dos0{position:absolute;left:12px;top:10px;font:16px var(--lcd);color:#c0c0c0;text-align:left}
+#boot.off2{display:none}
+.win.max{left:0 !important;top:0 !important;width:100% !important;height:100%}
+.win.max .body,.win.max .xmain{max-height:none;height:calc(100vh - 120px)}
+.off-orange{color:#ff9d2e;font:22px var(--lcd);text-align:center}
+.mq{overflow:hidden;white-space:nowrap;font-size:13px;background:#000;color:var(--yellow);padding:2px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 24s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.mq span{animation:none;padding-left:8px}}
+
+/* boot + screensaver */
+#boot{position:fixed;inset:0;background:#000;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font:16px var(--ui)}
+#boot img{width:220px}
+#boot .pb{width:220px;height:14px;box-shadow:inset 0 0 0 1px #888;padding:2px}
+#boot .pb i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--yellow) 0 8px,transparent 8px 10px);animation:pb 1.4s linear forwards}
+@keyframes pb{to{width:100%}}
+#boot.off{display:none}
+#saver{position:fixed;inset:0;background:#000;z-index:9400;display:none;overflow:hidden;cursor:none}
+#saver.on{display:block}
+#saver span{position:absolute;font:900 48px var(--cn);color:var(--yellow);text-shadow:0 0 10px rgba(248,219,33,.6);will-change:transform}
+#saver .cl{position:absolute;right:30px;bottom:30px;font:64px var(--lcd);color:#ff9d2e;text-shadow:0 0 8px #ff6a00}
+#saver canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dlg{text-align:center}
+
+@media (max-width:640px){
+  .icons{grid-template-rows:repeat(5,auto);gap:4px 0}.icon{width:68px;font-size:12px}
+  .win{left:0 !important;right:0 !important;top:6px !important;width:auto !important;min-width:0;margin:0 max(6px,env(safe-area-inset-left,0px));max-height:calc(100% - 14px)}
+  .body{max-height:calc(100vh - 180px)}.xmain{max-height:calc(100vh - 240px)}
+  .tb{cursor:default}#tasks button{max-width:84px}#tray{font-size:16px;padding:0 5px;gap:5px}
+}
+</style>
+
+<audio id="unlock" src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAADAAABZwAMjIyMjIyMjJFRUVFRUVFRVhYWFhYWFhYampqampqampqfX19fX19fX2QkJCQkJCQkKKioqKioqKiorW1tbW1tbW1yMjIyMjIyMja2tra2tra2trt7e3t7e3t7f//////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDNwAAAAAAAAWcHqGxZwAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=" preload="auto"></audio>
+<div id="boot"><div class="dos0" id="dos0">Iniciando Mei Mei 95...</div><img src="logo.png" alt="Mei Mei"><div class="pb"><i></i></div><div id="boottxt">Iniciando Mei Mei 95 · 妹妹食堂</div><button id="bootgo">Entrar a Mei Mei 95 ▶</button><small>妹妹食堂 · Comedor asiático · La Paz, B.C.S.</small></div>
+<div id="saver"><canvas id="saverc"></canvas><div class="cl" id="savercl">00:00</div></div>
+
+<div id="desk" class="mode-mood">
+  <div id="brand"><img src="logo.png" alt="Mei Mei"><b>妹妹食堂</b>Mei Mei 95 · comedor asiático</div>
+  <div class="icons" role="toolbar" aria-label="Escritorio">
+    <button class="icon" data-open="w-pc"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="9" fill="#c0c0c0" stroke="#000"/><rect x="4" y="4" width="8" height="5" fill="#006d4d"/><rect x="5" y="12" width="6" height="2" fill="#808080"/><rect x="3" y="14" width="10" height="1" fill="#000"/></svg><span>Mi PC</span></button>
+    <button class="icon" data-open="w-menu"><svg viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff9e6" stroke="#000"/><rect x="4" y="4" width="8" height="1" fill="#e41f28"/><rect x="4" y="7" width="8" height="1" fill="#000"/><rect x="4" y="9" width="6" height="1" fill="#000"/><rect x="4" y="11" width="7" height="1" fill="#000"/></svg><span>Menú.txt</span></button>
+    <button class="icon" data-open="w-bar"><svg viewBox="0 0 16 16"><path d="M3 2h10l-4 5v6h3v1H4v-1h3V7z" fill="#039cca" stroke="#000"/><rect x="4" y="3" width="8" height="2" fill="#f8db21"/></svg><span>Bebidas.txt</span></button>
+    <button class="icon" data-xopen="C:\MEIMEI\FOTOS"><svg viewBox="0 0 16 16"><path d="M1 4h5l1 1h8v9H1z" fill="#f8db21" stroke="#000"/><rect x="1" y="7" width="14" height="7" fill="#e8c200"/></svg><span>Fotos</span></button>
+    <button class="icon" data-open="w-reservar"><svg viewBox="0 0 16 16"><path d="M3 2h4l1 3-2 1c1 2 2 3 4 4l1-2 3 1v4c-6 1-12-5-11-11z" fill="#e41f28" stroke="#000"/></svg><span>Reservar.exe</span></button>
+    <button class="icon" data-open="w-delivery"><svg viewBox="0 0 16 16"><path d="M2 5h8v6H2z" fill="#fff9e6" stroke="#000"/><path d="M10 7h3l2 2v2h-5z" fill="#f8db21" stroke="#000"/><circle cx="4" cy="12" r="1.5" fill="#000"/><circle cx="12" cy="12" r="1.5" fill="#000"/></svg><span>Delivery</span></button>
+    <button class="icon" data-open="w-mp"><svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#000" stroke="#808080"/><path d="M6 5v6l5-3z" fill="#f8db21"/></svg><span>Reproductor</span></button>
+    <button class="icon" data-open="w-amp"><svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" fill="#1b1b1b" stroke="#000"/><rect x="3" y="9" width="2" height="4" fill="#0f0"/><rect x="6" y="6" width="2" height="7" fill="#0f0"/><rect x="9" y="3" width="2" height="10" fill="#ff0"/><rect x="12" y="7" width="2" height="6" fill="#f00"/></svg><span>MeiAmp</span></button>
+    <button class="icon" data-open="w-familia"><svg viewBox="0 0 16 16"><rect x="1" y="6" width="3" height="8" fill="#e41f28" stroke="#000"/><rect x="5" y="4" width="3" height="10" fill="#f8db21" stroke="#000"/><rect x="9" y="7" width="3" height="7" fill="#039cca" stroke="#000"/><rect x="13" y="5" width="2" height="9" fill="#006d4d" stroke="#000"/></svg><span>La familia</span></button>
+    <button class="icon" data-open="w-nosotros"><svg viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#e41f28" stroke="#000"/><path d="M4 1v14M6 1v14M8 1v14M10 1v14M12 1v14" stroke="#8f0d14"/></svg><span>Nosotros</span></button>
+    <button class="icon" data-open="w-equipo"><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3" fill="#fff9e6" stroke="#000"/><path d="M2 15c0-4 3-6 6-6s6 2 6 6z" fill="#039cca" stroke="#000"/></svg><span>Únete al equipo</span></button>
+    <button class="icon" data-open="w-visita"><svg viewBox="0 0 16 16"><path d="M8 1c3 0 5 2 5 5 0 4-5 9-5 9S3 10 3 6c0-3 2-5 5-5z" fill="#f8db21" stroke="#000"/><circle cx="8" cy="6" r="2" fill="#e41f28"/></svg><span>Visítanos</span></button>
+    <button class="icon" data-open="w-en"><svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6M5 10h4" stroke="#000"/><rect x="2" y="11" width="7" height="4" fill="#039cca" stroke="#000"/><text x="3" y="14.5" font-size="3.5" fill="#fff" font-weight="700">EN</text></svg><span>English</span></button>
+    <button class="icon" data-open="w-mines"><svg viewBox="0 0 16 16"><circle cx="8" cy="9" r="5" fill="#000"/><path d="M8 1v3M8 14v1M1 9h3M12 9h3M3 4l2 2M11 6l2-2M3 14l2-2M11 12l2 2" stroke="#000" stroke-width="1.5"/><circle cx="6.5" cy="7.5" r="1.3" fill="#fff"/></svg><span>Buscaminas</span></button>
+    <button class="icon" data-open="w-sol"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="8" height="11" fill="#fff" stroke="#000"/><rect x="6" y="4" width="8" height="11" fill="#0000aa" stroke="#000"/><text x="3" y="9" font-size="6" fill="#d00" font-weight="700">A♥</text></svg><span>Solitario</span></button>
+    <button class="icon" data-open="w-revelado"><svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="4" width="10" height="6" fill="#006d4d"/><rect x="5" y="13" width="6" height="2" fill="#000"/></svg><span>Revelado</span></button>
+    <button class="icon" data-xopen="C:\PAPELERA"><svg viewBox="0 0 16 16"><path d="M4 4h8l-1 11H5z" fill="#c0c0c0" stroke="#000"/><rect x="3" y="2" width="10" height="2" fill="#808080" stroke="#000"/><path d="M6 6v7M8 6v7M10 6v7" stroke="#808080"/></svg><span>Papelera</span></button>
+  </div>
+
+  <!-- WELCOME (como el diálogo "Bienvenido a Windows 95") -->
+  <section class="win open active" id="w-hola" style="left:200px;top:60px;width:480px" data-title="Bienvenido">
+    <div class="tb"><span class="cn">妹妹食堂</span><span class="t">Bienvenido a Mei Mei 95</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body grey welcome">
+      <div class="wl">
+        <img src="logo.png" alt="Mei Mei · comedor asiático" class="wlogo">
+        <p class="wtag">Comedor asiático, drinks &amp; buena música.<br><b>Detrás de la cortina roja, pregunta en made.</b></p>
+        <div class="tipbox"><svg class="bulb" viewBox="0 0 16 16"><path d="M8 1a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9z" fill="#f8db21" stroke="#000"/><rect x="6" y="13" width="4" height="2" fill="#808080" stroke="#000"/></svg><div><b>¿Sabía que…?</b><p id="tip" style="margin:4px 0 0;font-size:14px"></p></div></div>
+        <label class="chk" style="margin-top:10px;font-size:13px"><input type="checkbox" id="wshow" checked> Mostrar esta bienvenida al iniciar</label>
+      </div>
+      <div class="wr">
+        <button class="btn primary" data-open="w-reservar">Reservar</button>
+        <button class="btn" data-open="w-menu">Menú</button>
+        <button class="btn" data-xopen="C:\MEIMEI\FOTOS">Fotos</button>
+        <button class="btn" data-open="w-delivery">Delivery</button>
+        <button class="btn" id="nexttip">Otro tip</button>
+        <button class="btn" data-close>Cerrar</button>
+      </div>
+    </div>
+    <div class="status"><span>Mar–Dom 5:00–11:00 pm · última reserva 10 pm</span><span>Madero 798, Centro · La Paz</span></div>
+  </section>
+
+  <!-- EXPLORER -->
+  <section class="win" id="w-pc" style="left:80px;top:60px;width:680px" data-title="Explorador">
+    <div class="tb"><span class="cn">文件</span><span class="t" id="xtitle">Mi PC</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="menubar"><span><u>A</u>rchivo</span><span><u>E</u>dición</span><span><u>V</u>er</span><span data-open="w-revelado"><u>R</u>evelado…</span><span data-open="w-about">A<u>y</u>uda</span></div>
+    <div class="xbar"><button class="btn" id="xback">← Atrás</button><button class="btn" id="xup">↑ Arriba</button><span class="addr" id="xaddr">Mi PC</span></div>
+    <div class="xmain"><div class="xtree" id="xtree"></div><div class="xgrid" id="xgrid"></div></div>
+    <div class="status"><span id="xstat">0 objetos</span><span id="xfree">Mei Mei 95</span></div>
+  </section>
+
+  <!-- VIEWER -->
+  <section class="win" id="w-view" style="left:300px;top:50px;width:560px" data-title="Visor">
+    <div class="tb"><span class="cn">照片</span><span class="t" id="vtitle">Visor de imágenes</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="menubar"><span><u>A</u>rchivo</span><span id="vprev">◀ Anterior</span><span id="vnext">Siguiente ▶</span><span data-open="w-revelado"><u>R</u>evelado…</span></div>
+    <div class="viewer" id="viewer"></div>
+    <div class="status"><span id="vstat"></span><span id="mode-name">Revelado: In the Mood</span></div>
+  </section>
+
+  <!-- MENU (Notepad) -->
+  <section class="win" id="w-menu" style="left:420px;top:40px;width:560px" data-title="Menú.txt">
+    <div class="tb"><span class="cn">菜单</span><span class="t">Menú.txt — Bloc de notas</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="menubar"><span><u>A</u>rchivo</span><span><u>E</u>dición</span><span><u>B</u>uscar</span><span data-open="w-bar">Be<u>b</u>idas.txt</span></div>
+    <div class="body white" style="padding:0"><div class="np" id="np-menu"></div></div>
+    <div class="status"><span>Menú 26-27 · precios con IVA</span><span>生活是为了享受 · enjoy!</span></div>
+  </section>
+
+  <!-- BAR (Notepad) -->
+  <section class="win" id="w-bar" style="left:460px;top:80px;width:540px" data-title="Bebidas.txt">
+    <div class="tb"><span class="cn">飲品單</span><span class="t">Bebidas.txt — Bloc de notas</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="menubar"><span><u>A</u>rchivo</span><span><u>E</u>dición</span><span data-open="w-menu"><u>M</u>enú.txt</span></div>
+    <div class="body white" style="padding:0"><div class="np" id="np-bar"></div></div>
+    <div class="status"><span>Menú de bebidas</span><span>Classic sh*t! · Mei Mei A.F.</span></div>
+  </section>
+
+  <!-- REVELADO -->
+  <section class="win" id="w-revelado" style="left:520px;top:160px;width:340px" data-title="Revelado">
+    <div class="tb"><span class="cn">冲印</span><span class="t">Propiedades de revelado</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body grey">
+      <fieldset><legend>Proceso</legend>
+        <label class="chk"><input type="radio" name="mode" value="mode-mood" checked> In the Mood <span style="color:#555;font-size:13px">· rojo, ámbar, humo</span></label>
+        <label class="chk"><input type="radio" name="mode" value="mode-chungking"> Chungking <span style="color:#555;font-size:13px">· fluorescente, verde-azul</span></label>
+        <label class="chk"><input type="radio" name="mode" value="mode-days"> Días salvajes <span style="color:#555;font-size:13px">· casi blanco y negro</span></label>
+        <label class="chk"><input type="radio" name="mode" value="mode-plain"> Shanghái '35 <span style="color:#555;font-size:13px">· cálido, litografía</span></label>
+      </fieldset>
+      <fieldset><legend>Apariencia</legend>
+        <label class="chk"><input type="radio" name="theme" value="meimei" checked> Mei Mei <span style="color:#555;font-size:13px">· barras rojas, verde de la casa</span></label>
+        <label class="chk"><input type="radio" name="theme" value="classic"> Windows clásico <span style="color:#555;font-size:13px">· azul marino y teal, tal cual el 95</span></label>
+      </fieldset>
+      <p style="font-size:13px;color:#444">Cada proceso cambia el color, las fugas de luz y el grano de todas las fotos del sitio. Es el laboratorio: una decisión para toda la galería.</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn primary" data-close>Aceptar</button><button class="btn" data-xopen="C:\MEIMEI\FOTOS">Ver fotos</button></div>
+    </div>
+  </section>
+
+  <!-- RESERVAR -->
+  <section class="win" id="w-reservar" style="left:380px;top:200px;width:380px" data-title="Reservar">
+    <div class="tb"><span class="cn">订座</span><span class="t">Reservar.exe</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body grey">
+      <h2>Mesa para esta noche</h2>
+      <p>Reservamos por teléfono o WhatsApp. Mar–Dom de 5:00 a 11:00 pm; última reserva a las 10:00 pm.</p>
+      <div class="sunken" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="font:28px var(--lcd);letter-spacing:1px;flex:1" id="telnum">612 379 0611</span><button class="btn" id="copytel">Copiar</button></div>
+      <div class="row"><a class="btn primary" href="https://wa.me/526123790611?text=Hola%2C%20quiero%20reservar%20en%20Mei%20Mei" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+526123790611">Llamar</a></div>
+      <p style="font-size:12px;color:#555;margin-top:10px">Grupos de 8 o más: escríbenos un día antes.</p>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="win" id="w-delivery" style="left:300px;top:90px;width:420px" data-title="Delivery">
+    <div class="tb"><span class="cn">外卖</span><span class="t">Delivery</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body">
+      <h2>Lo mismo, en tu cocina.</h2>
+      <p>Caja blanca, palillos y la salsa aparte. Pide en la app que ya tengas.</p>
+      <div class="apps"><a href="https://www.ubereats.com/store-browse-uuid/6579234e-cce8-54f4-8d64-748f5404e242?diningMode=DELIVERY" target="_blank" rel="noopener">Uber Eats<small>app</small></a><a href="https://oia.didiglobal.com/dlp/cz8lvT" target="_blank" rel="noopener">DiDi Food<small>app</small></a><a href="https://www.rappi.com.mx/" target="_blank" rel="noopener">Rappi<small>app</small></a></div>
+      <div class="row"><button class="btn" data-open="w-mp">▶ Ver el video</button></div>
+      <p style="font-size:12px;color:#555;margin-top:8px">Uber Eats y DiDi abren directo la tienda de Mei Mei. Rappi, en cuanto esté la tienda.</p>
+    </div>
+  </section>
+
+  <!-- MEDIA PLAYER -->
+  <section class="win" id="w-mp" style="left:240px;top:70px;width:420px" data-title="Reproductor">
+    <div class="tb"><span class="cn">影片</span><span class="t" id="mptitle">Reproductor multimedia</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="menubar"><span id="mpmenu-play"><u>R</u>eproducir / pausa</span><span data-vid="0">delivery.mp4</span><span data-vid="1">cenas_que_se_bailan.mp4</span></div>
+    <div class="mp" id="mp"><video id="mpv" playsinline preload="metadata"></video></div>
+    <div class="mpctl"><button class="btn" id="mpplay">▶</button><button class="btn" id="mpstop">■</button><div class="seek"><i id="mpseek"></i></div><button class="btn" id="mpmute">🔈</button></div>
+    <div class="status"><span id="mpstat">—</span></div>
+  </section>
+
+  <!-- MEIAMP (ventana principal, ecualizador, lista) -->
+  <section class="win" id="w-amp" style="left:300px;top:60px;width:358px" data-title="MeiAmp">
+    <div class="tb"><span class="cn">妹</span><span class="t">MEIAMP</span><button data-min aria-label="Minimizar">_</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="wa"><div class="main">
+      <div class="st" id="amp-st">■</div><div class="lcd" id="amp-time">00:00</div><canvas class="vis" id="amp-vis" width="110" height="14"></canvas>
+      <div class="marq"><span id="amp-marq">*** MeiAmp 1.0 · Mei Mei · 妹妹食堂 ***</span></div>
+      <div class="meta"><b id="amp-kbps">64</b><i style="color:#00ff21">kbps</i><b>32</b><i style="color:#00ff21">kHz</i> <i id="amp-mono">mono</i><i id="amp-stereo" class="on">stereo</i></div>
+      <div class="mini"><button id="amp-eqb">EQ</button><button id="amp-plb" class="on">PL</button></div>
+      <input type="range" class="sl vol" id="amp-vol" min="0" max="100" value="80" aria-label="Volumen"><input type="range" class="sl bal" id="amp-bal" min="-100" max="100" value="0" aria-label="Balance">
+      <input type="range" class="seek" id="amp-seek" min="0" max="1000" value="0" aria-label="Posición">
+      <div class="tr"><button id="amp-b-prev" title="Anterior">|◀</button><button id="amp-b-play" title="Reproducir">▶</button><button id="amp-b-pause" title="Pausa">❚❚</button><button id="amp-b-stop" title="Detener">■</button><button id="amp-b-next" title="Siguiente">▶|</button><button class="ej" id="amp-b-eject" title="Abrir C:\MEIMEI\MUSICA">▲</button></div>
+      <div class="tog"><button id="amp-shuf">SHUFFLE</button><button id="amp-rep" class="on">REPEAT</button></div>
+    </div></div>
+  </section>
+  <section class="win" id="w-eq" style="left:300px;top:206px;width:358px" data-title="MeiAmp EQ">
+    <div class="tb"><span class="cn">妹</span><span class="t">MEIAMP EQUALIZER</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="eq" id="amp-eq"><div class="pre"><b>PRE</b><div class="band"><input type="range" min="-12" max="12" value="0" data-pre><span>pre</span></div></div></div>
+  </section>
+  <section class="win" id="w-pl" style="left:300px;top:318px;width:358px" data-title="MeiAmp PL">
+    <div class="tb"><span class="cn">妹</span><span class="t">MEIAMP PLAYLIST</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="pl"><div class="list" id="amp-pl"></div><div class="foot"><span id="amp-pltime">0:00 / 0:00</span><span><button id="amp-spot">PLAYLIST MEI MEI ↗</button></span></div></div>
+  </section>
+
+  <!-- FAMILIA -->
+  <section class="win" id="w-familia" style="left:200px;top:140px;width:640px" data-title="La familia">
+    <div class="tb"><span class="cn">一家人</span><span class="t">La familia · cuatro puertas, la misma cuadra</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body">
+      <p>Lo que se sirve en una puerta se hace en alguna de las otras. Hermanos, no franquicia.</p>
+      <div class="fam">
+        <div class="c me"><b>Mei Mei <span class="tag">estás aquí</span></b>Arriba, tras la cortina roja. Asia a nuestro modo, coctelería de autor. Mar–Dom 5 – 11 pm.<br><a href="https://instagram.com/meimei.restaurant" target="_blank" rel="noopener">@meimei.restaurant</a></div>
+        <div class="c"><b>made</b>Abajo. Pizza napolitana, sfincione, pastas, hummus, cócteles clásicos y vino. Mar–Dom 5 pm – 12 am.<br><a href="https://madepizzabar.com" target="_blank" rel="noopener">madepizzabar.com</a></div>
+        <div class="c"><b>Paradiso</b>Panadería y café al lado. Masa madre, croissants, desayunos y brunch. Mar–Dom 7 am – 5 pm.<br><a href="https://instagram.com/paradiso.bakery" target="_blank" rel="noopener">@paradiso.bakery</a></div>
+        <div class="c"><b>Ducky</b>Helados, crepas, malteadas y café, todo en casa. Juegos de mesa y maquinitas gratis, a media cuadra.<br><a href="https://instagram.com/ducky_icecream" target="_blank" rel="noopener">@ducky_icecream</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="win" id="w-nosotros" style="left:260px;top:60px;width:520px" data-title="Nosotros">
+    <div class="tb"><span class="cn">关于</span><span class="t">Nosotros · detrás de la cortina roja</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body">
+      <h2>Subes la escalera, corres la cortina.</h2>
+      <p>Mei Mei está arriba de <b>made</b>, en una casa de la calle Madero, en el centro de La Paz. Un comedor pequeño con mesas de formaica azul, platos de melamina con flores, lámparas rojas y la música alta.</p>
+      <p>Cocinamos China, Corea, Vietnam y Tailandia a nuestro modo: wok, vapor, fritura y salsas hechas aquí. Nada de dragones ni farolitos; un comedor de barrio como los de Hong Kong, con cocteles de autor en la barra.</p>
+      <h3>Hecho en casa</h3>
+      <p>Dumplings y baos a mano · chili oil, honey chilli y chilli crunch de la casa · caldos y salsas del wok · postres con Paradiso y Ducky.</p>
+      <p style="font:900 22px var(--cn);color:var(--red);margin-top:6px">妹妹 <span style="font:13px var(--ui);color:#555">mèimei · hermana menor</span></p>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="win" id="w-equipo" style="left:340px;top:40px;width:460px" data-title="Únete al equipo">
+    <div class="tb"><span class="cn">招聘</span><span class="t">Únete al equipo</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body">
+      <h2>Cocina, barra, sala. Gente que hace.</h2>
+      <p>No buscamos currículums perfectos: ganas, cuidado y buen humor. Leemos todo y contestamos siempre.</p>
+      <form id="f-equipo" novalidate>
+        <div class="field"><label for="eq-nombre">Nombre completo</label><input id="eq-nombre" required></div>
+        <div class="field"><label for="eq-tel">Teléfono / WhatsApp</label><input id="eq-tel" required inputmode="tel"></div>
+        <div class="field"><label for="eq-mail">Correo</label><input id="eq-mail" type="email" required></div>
+        <div class="field"><label for="eq-vive">¿Vives en La Paz?</label><select id="eq-vive"><option>Sí</option><option>No, pero me mudaría</option><option>Estoy de paso o temporada</option></select></div>
+        <div class="field"><label for="eq-tipo">Tipo de empleo</label><select id="eq-tipo"><option>Tiempo completo</option><option>Medio tiempo</option><option>Temporal, temporada alta</option></select></div>
+        <div class="field"><label for="eq-area">Área</label><select id="eq-area"><option>Cocina / wok</option><option>Dim sum y vapor</option><option>Barra</option><option>Sala / servicio</option><option>Diseño y comunicación</option></select></div>
+        <div class="field"><label for="eq-carta">Carta de motivo (mínimo 400 caracteres): por qué aquí, por qué ahora, qué te gusta hacer</label><textarea id="eq-carta" minlength="400"></textarea></div>
+        <div class="field"><label for="eq-cv">CV (PDF o imagen)</label><input id="eq-cv" type="file" accept=".pdf,image/*"></div>
+        <div class="row"><button class="btn primary" type="submit">Enviar solicitud</button><span id="eq-msg" style="font-size:13px;color:var(--green)"></span></div>
+        <p style="font-size:12px;color:#555;margin-top:10px">Al enviar se abre tu correo con la solicitud lista para hola@madepizzabar.com (adjunta ahí tu CV). Tus datos se usan solo para este proceso.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- VISITA -->
+  <section class="win" id="w-visita" style="left:460px;top:120px;width:400px" data-title="Visítanos">
+    <div class="tb"><span class="cn">地址</span><span class="t">Visítanos</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body">
+      <h2>C. Francisco I. Madero 798</h2>
+      <p>Zona Comercial, 23000 La Paz, B.C.S. · Arriba de <b>made</b>, detrás de la cortina roja: pregunta abajo.</p>
+      <div class="sunken" style="font-size:15px;margin-bottom:10px"><div style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px"><span>Mar – Dom</span><span>5:00 pm – 11:00 pm</span><span>Última reserva</span><span>10:00 pm</span><span>Lunes</span><span>cerrado</span></div></div>
+      <div class="row"><a class="btn primary" href="https://maps.app.goo.gl/sjYJ8YiiB1po2z8s6" target="_blank" rel="noopener">Google Maps</a><button class="btn" data-open="w-reservar">Reservar</button><a class="btn" href="https://instagram.com/meimei.restaurant" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+  </section>
+
+  <!-- MINESWEEPER -->
+  <section class="win" id="w-mines" style="left:120px;top:90px;width:auto" data-title="Buscaminas">
+    <div class="tb"><span class="cn">扫雷</span><span class="t">Buscaminas</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="menubar"><span id="ms-new"><u>J</u>uego nuevo</span><span id="ms-b">Principiante</span><span id="ms-i">Intermedio</span><span id="ms-e">Experto</span></div>
+    <div class="ms"><div class="top"><div class="lcd" id="ms-mines">010</div><button class="face" id="ms-face" aria-label="Juego nuevo">🙂</button><div class="lcd" id="ms-time">000</div></div><div class="grid" id="ms-grid"></div></div>
+  </section>
+
+  <!-- SOLITAIRE -->
+  <section class="win" id="w-sol" style="left:100px;top:40px;width:560px" data-title="Solitario">
+    <div class="tb"><span class="cn">纸牌</span><span class="t">Solitario</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="menubar"><span id="sol-new"><u>R</u>epartir</span><span id="sol-undo"><u>D</u>eshacer</span><span id="sol-draw">Robar: 1</span><span id="sol-auto"><u>A</u>uto</span></div>
+    <div class="sol" id="sol"><div class="rowtop"><div class="slot pile" id="sol-stock"></div><div class="slot pile" id="sol-waste"></div><div class="slot pile sp" data-f="0"></div><div class="slot pile" data-f="1"></div><div class="slot pile" data-f="2"></div><div class="slot pile" data-f="3"></div></div><div class="tab" id="sol-tab"></div></div>
+    <div class="status"><span id="sol-stat">Puntos: 0</span><span id="sol-time">Tiempo: 0</span></div>
+  </section>
+
+  <!-- ENGLISH -->
+  <section class="win" id="w-en" style="left:200px;top:50px;width:500px" data-title="readme_en.txt">
+    <div class="tb"><span class="cn">英文</span><span class="t">Mei Mei 95 · readme_en.txt</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>H</u>elp</span></div>
+    <div class="body" lang="en">
+      <h2>Asian diner, drinks &amp; good music.</h2>
+      <p>Behind the red curtain, upstairs from <b>made</b>. China, Korea, Vietnam and Thailand our way, house cocktails and classics. Be wild, f**k normal.</p>
+      <p><b>Hours:</b> Tue–Sun 5:00–11:00 pm · last reservation 10:00 pm · closed Mondays.<br><b>Address:</b> C. Francisco I. Madero 798, Centro, La Paz, B.C.S. — go into made and ask for the stairs.<br><b>Reservations:</b> call or WhatsApp <a href="https://wa.me/526123790611?text=Hi%2C%20I%27d%20like%20to%20book%20a%20table%20at%20Mei%20Mei" target="_blank" rel="noopener">612 379 0611</a>. Groups of 8+, message a day ahead.<br><b>Menu:</b> prices in MXN, tax included. Dim sum, wok, rice &amp; noodles, desserts with Paradiso and Ducky.<br><b>Delivery:</b> Uber Eats, DiDi Food, Rappi.</p>
+      <div class="row"><button class="btn primary" data-open="w-reservar">Book a table</button><button class="btn" data-open="w-menu">Menu</button><button class="btn" data-xopen="C:\MEIMEI\FOTOS">Photos</button><a class="btn" href="https://maps.app.goo.gl/sjYJ8YiiB1po2z8s6" target="_blank" rel="noopener">Map</a></div>
+      <p style="font-size:12px;color:#555;margin-top:10px">Tip: this site is a Windows 95 desktop. Double-click folders, play Minesweeper and Solitaire, leave it alone 10 seconds for the screensaver.</p>
+    </div>
+  </section>
+
+  <!-- EJECUTAR -->
+  <section class="win" id="w-run" style="left:60px;top:420px;width:360px" data-title="Ejecutar">
+    <div class="tb"><span class="cn">运行</span><span class="t">Ejecutar</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body grey">
+      <div class="run"><svg viewBox="0 0 16 16" style="width:34px;height:34px"><rect x="1" y="3" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="5" width="10" height="6" fill="#fff" stroke="#808080"/><path d="M5 8h4" stroke="#000"/></svg><p style="margin:0;font-size:14px">Escriba el nombre de un programa, carpeta o documento y Mei Mei 95 lo abrirá. Pruebe: <b>menu</b>, <b>bebidas</b>, <b>fotos</b>, <b>sol</b>, <b>winmine</b>, <b>meiamp</b>, <b>reservar</b>, <u>delivery</u>, <b>command</b>.</p></div>
+      <form id="runf" style="margin-top:10px;display:flex;gap:8px;align-items:center"><label for="runin" style="font-size:15px"><u>A</u>brir:</label><input type="text" id="runin" autocomplete="off" spellcheck="false" style="flex:1;font:15px var(--ui);padding:3px 4px;border:0;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff,inset 2px 2px 0 #000;background:#fff"></form>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="runok">Aceptar</button><button class="btn" data-close>Cancelar</button><button class="btn" id="runbrowse">Examinar…</button></div>
+    </div>
+  </section>
+
+  <!-- MS-DOS -->
+  <section class="win" id="w-dos" style="left:140px;top:60px;width:560px" data-title="MS-DOS">
+    <div class="tb"><span class="cn">命令</span><span class="t">Símbolo de MS-DOS</span><button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Cerrar">×</button></div>
+    <div class="dos" id="dos"><div id="dosout">Mei Mei 95 [Versión 4.00.950]
+   (C)Copyright Mei Mei Corp 1995-2026. Comedor asiático.
+
+Escriba HELP para ver los comandos.
+
+</div><span id="dosprompt">C:\MEIMEI&gt;</span><input id="dosin" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+  </section>
+
+  <!-- APAGAR -->
+  <section class="win" id="w-off" style="left:380px;top:200px;width:380px" data-title="Apagar el sistema">
+    <div class="tb"><span class="cn">关机</span><span class="t">Apagar el sistema</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body grey">
+      <div style="display:flex;gap:12px;align-items:flex-start"><svg viewBox="0 0 16 16" style="width:34px;height:34px;flex-shrink:0"><rect x="2" y="2" width="12" height="9" fill="#c0c0c0" stroke="#000"/><rect x="4" y="4" width="8" height="5" fill="#000080"/><rect x="5" y="12" width="6" height="2" fill="#808080"/></svg>
+      <div><p style="margin:0 0 8px">¿Está seguro de que desea:</p>
+        <label class="chk"><input type="radio" name="off" value="off" checked> <span><u>A</u>pagar el equipo?</span></label>
+        <label class="chk"><input type="radio" name="off" value="reboot"> <span><u>R</u>einiciar el equipo?</span></label>
+        <label class="chk"><input type="radio" name="off" value="dinner"> <span><u>C</u>errar sesión e ir a cenar a Mei Mei?</span></label>
+      </div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="offok">Sí</button><button class="btn" data-close>No</button><button class="btn" data-open="w-about">Ayuda</button></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="win" id="w-about" style="left:400px;top:180px;width:360px" data-title="Acerca de">
+    <div class="tb"><span class="cn">关于</span><span class="t">Acerca de Mei Mei 95</span><button data-close aria-label="Cerrar">×</button></div>
+    <div class="body grey dlg"><img src="logo.png" alt="" style="width:160px"><p style="margin:10px auto 6px">Mei Mei 95 · versión 1.0 · La Paz, B.C.S.</p><p style="font-size:13px;color:#555">Memoria disponible: dumplings. Este sistema se licencia a: quien cruce la cortina roja.</p><button class="btn primary" data-close>Aceptar</button></div>
+  </section>
+</div>
+
+<div id="smenu" role="menu">
+  <div class="side"><span>Mei Mei</span><b>95</b></div>
+  <ul>
+    <li class="m" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="2" y="2" width="6" height="3" fill="#c0c0c0" stroke="#000"/><rect x="3" y="7" width="3" height="3" fill="#039cca"/><rect x="7" y="7" width="3" height="3" fill="#e41f28"/><rect x="11" y="7" width="3" height="3" fill="#f8db21"/></svg><span><u>P</u>rogramas</span>
+      <ul>
+        <li class="m" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#f8db21" stroke="#000"/><rect x="1" y="2" width="6" height="3" fill="#f8db21" stroke="#000"/></svg><span>Accesorios</span>
+          <ul>
+            <li data-open="w-menu" tabindex="0"><svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6M5 10h4" stroke="#000"/></svg><span>Bloc de notas: Menú.txt</span></li>
+            <li data-open="w-bar" tabindex="0"><svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6M5 10h4" stroke="#000"/></svg><span>Bloc de notas: Bebidas.txt</span></li>
+            <li data-open="w-dos" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#000" stroke="#808080"/><path d="M3 5l3 2-3 2" stroke="#c0c0c0" fill="none"/><path d="M7 10h4" stroke="#c0c0c0"/></svg><span>Símbolo de MS-DOS</span></li>
+            <li data-open="w-mp" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#000" stroke="#808080"/><path d="M6 5v6l5-3z" fill="#f8db21"/></svg><span>Reproductor multimedia</span></li>
+            <li data-open="w-amp" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" fill="#1b1b1b" stroke="#000"/><rect x="3" y="9" width="2" height="4" fill="#0f0"/><rect x="6" y="6" width="2" height="7" fill="#0f0"/><rect x="9" y="3" width="2" height="10" fill="#ff0"/><rect x="12" y="7" width="2" height="6" fill="#f00"/></svg><span>MeiAmp</span></li>
+          </ul></li>
+        <li class="m" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#f8db21" stroke="#000"/><rect x="1" y="2" width="6" height="3" fill="#f8db21" stroke="#000"/></svg><span>Juegos</span>
+          <ul>
+            <li data-open="w-mines" tabindex="0"><svg viewBox="0 0 16 16"><circle cx="8" cy="9" r="5" fill="#000"/><path d="M8 1v3M1 9h3M12 9h3M3 4l2 2M11 6l2-2" stroke="#000" stroke-width="1.5"/><circle cx="6.5" cy="7.5" r="1.3" fill="#fff"/></svg><span>Buscaminas</span></li>
+            <li data-open="w-sol" tabindex="0"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="8" height="11" fill="#fff" stroke="#000"/><rect x="6" y="4" width="8" height="11" fill="#0000aa" stroke="#000"/></svg><span>Solitario</span></li>
+          </ul></li>
+        <li data-open="w-pc" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="3" width="6" height="10" fill="#fff" stroke="#000"/><rect x="8" y="3" width="7" height="10" fill="#fff" stroke="#000"/><path d="M9 6h5M9 8h5M9 10h5" stroke="#000"/><rect x="2" y="5" width="4" height="2" fill="#f8db21"/></svg><span>Explorador de Mei Mei</span></li>
+        <li data-open="w-equipo" tabindex="0"><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3" fill="#fff9e6" stroke="#000"/><path d="M2 15c0-4 3-6 6-6s6 2 6 6z" fill="#039cca" stroke="#000"/></svg><span>Únete al equipo</span></li>
+      </ul></li>
+    <li class="m" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#f8db21" stroke="#000"/><rect x="1" y="2" width="6" height="3" fill="#f8db21" stroke="#000"/><rect x="4" y="7" width="8" height="5" fill="#fff" stroke="#000"/></svg><span><u>D</u>ocumentos</span>
+      <ul>
+        <li data-open="w-hola" tabindex="0"><svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6" stroke="#000"/></svg><span>Bienvenida</span></li>
+        <li data-open="w-en" tabindex="0"><svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6" stroke="#000"/></svg><span>readme_en.txt (English)</span></li>
+        <li data-open="w-menu" tabindex="0"><svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6" stroke="#000"/></svg><span>Menú.txt</span></li>
+        <li data-open="w-bar" tabindex="0"><svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6" stroke="#000"/></svg><span>Bebidas.txt</span></li>
+        <li data-xopen="C:\MEIMEI\FOTOS" tabindex="0"><svg viewBox="0 0 16 16"><path d="M1 4h5l1 1h8v9H1z" fill="#f8db21" stroke="#000"/></svg><span>Fotos</span></li>
+        <li data-xopen="C:\MEIMEI\MUSICA" tabindex="0"><svg viewBox="0 0 16 16"><path d="M1 4h5l1 1h8v9H1z" fill="#f8db21" stroke="#000"/></svg><span>Música</span></li>
+        <li data-open="w-nosotros" tabindex="0"><svg viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#e41f28" stroke="#000"/></svg><span>Nosotros</span></li>
+        <li data-open="w-familia" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="6" width="3" height="8" fill="#e41f28" stroke="#000"/><rect x="5" y="4" width="3" height="10" fill="#f8db21" stroke="#000"/><rect x="9" y="7" width="3" height="7" fill="#039cca" stroke="#000"/></svg><span>La familia</span></li>
+      </ul></li>
+    <li class="m" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="4" width="10" height="6" fill="#008080"/><rect x="5" y="13" width="6" height="2" fill="#000"/></svg><span><u>C</u>onfiguración</span>
+      <ul>
+        <li data-open="w-revelado" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="4" width="10" height="6" fill="#006d4d"/></svg><span>Panel de control: Revelado</span></li>
+        <li data-open="w-revelado" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="4" width="10" height="6" fill="#000080"/></svg><span>Apariencia</span></li>
+        <li class="m" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="4" width="10" height="6" fill="#000"/><path d="M4 9l3-3 2 2 3-3" stroke="#0f0" fill="none"/></svg><span>Protector de pantalla</span>
+          <ul>
+            <li data-saver="pipes" tabindex="0"><span>Tuberías 3D</span></li>
+            <li data-saver="maze" tabindex="0"><span>Laberinto 3D</span></li>
+            <li data-saver="fly" tabindex="0"><span>妹 volando</span></li>
+          </ul></li>
+        <li data-open="w-pc" tabindex="0"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="9" fill="#c0c0c0" stroke="#000"/><rect x="4" y="4" width="8" height="5" fill="#008080"/><rect x="5" y="12" width="6" height="2" fill="#808080"/></svg><span>Mi PC</span></li>
+      </ul></li>
+    <li class="m" tabindex="0"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="4" fill="#fff" stroke="#000"/><path d="M9 9l5 5" stroke="#000" stroke-width="2"/></svg><span><u>B</u>uscar</span>
+      <ul>
+        <li data-open="w-reservar" tabindex="0"><svg viewBox="0 0 16 16"><path d="M3 2h4l1 3-2 1c1 2 2 3 4 4l1-2 3 1v4c-6 1-12-5-11-11z" fill="#e41f28" stroke="#000"/></svg><span>Mesa: Reservar…</span></li>
+        <li data-open="w-delivery" tabindex="0"><svg viewBox="0 0 16 16"><path d="M2 5h8v6H2z" fill="#fff9e6" stroke="#000"/><path d="M10 7h3l2 2v2h-5z" fill="#f8db21" stroke="#000"/></svg><span>Delivery…</span></li>
+        <li data-open="w-visita" tabindex="0"><svg viewBox="0 0 16 16"><path d="M8 1c3 0 5 2 5 5 0 4-5 9-5 9S3 10 3 6c0-3 2-5 5-5z" fill="#f8db21" stroke="#000"/><circle cx="8" cy="6" r="2" fill="#e41f28"/></svg><span>Cómo llegar…</span></li>
+      </ul></li>
+    <li data-open="w-about" tabindex="0"><svg viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#f8db21" stroke="#000"/><text x="5" y="12" font-size="11" font-weight="700" fill="#000">?</text></svg><span>A<u>y</u>uda</span></li>
+    <li data-open="w-run" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="5" width="10" height="6" fill="#fff" stroke="#808080"/><path d="M5 8h4" stroke="#000"/></svg><span><u>E</u>jecutar…</span></li>
+    <li class="sep"></li>
+    <li data-saver="pipes" tabindex="0"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="9" fill="#c0c0c0" stroke="#000"/><rect x="4" y="4" width="8" height="5" fill="#000"/><rect x="5" y="12" width="6" height="2" fill="#808080"/></svg><span><u>S</u>uspender</span></li>
+    <li id="shutdown" tabindex="0"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="9" fill="#c0c0c0" stroke="#000"/><rect x="4" y="4" width="8" height="5" fill="#000080"/><rect x="5" y="12" width="6" height="2" fill="#808080"/></svg><span>Apa<u>g</u>ar el sistema…</span></li>
+  </ul>
+</div>
+<ul id="ctx"><li data-ctx="arrange">Organizar iconos</li><li data-ctx="refresh">Actualizar</li><li class="sep"></li><li data-ctx="paste">Pegar</li><li class="sep"></li><li data-open="w-revelado">Propiedades</li></ul>
+
+<div id="bar">
+  <button id="start" aria-haspopup="menu"><img src="logo.png" alt=""> <span>Inicio</span></button>
+  <div id="tasks"></div>
+  <div id="tray"><button id="snd" title="Sonidos" aria-label="Sonidos">🔊</button><img src="logo.png" alt="Mei Mei"><span id="clock">00:00</span></div>
+</div>
+
+<script>
+/* ===== data ===== */
+const MENU=[
+ ['點心 // DIM SUM',[
+  ['Siu mai (6 piezas)','小麥','dumplings de callo coronados c/ camarón spicy',270],
+  ['Siu mai de cerdo (6 piezas)','豬肉燒賣','dumplings coronados con cerdo crujiente',230],
+  ['Wontons (5 piezas)','餛飩','rellenos de cerdo, bañados en salsa de soya',240],
+  ['Mini baos clásicos (5 piezas)','迷你包','rellenos de res, c/ salsa chili crunch',190],
+  ['Open baos (2 piezas)','開包','porkbelly / korean fried chicken / tofu veggies',150],
+  ['Nem (4 piezas)','不是','rellenos de camarón y cerdo c/ lechuga y hierbas',160],
+  ['Rollos primavera o brisket (3 piezas)','春捲','fritos, acompañados de salsa agridulce',130],
+  ['Dumplings de camarón (6 piezas)','蝦餃','topping de tocino crispy, c/ salsa de mantequilla picante',270]]],
+ ['菜蔬 // EAT YOUR GREENS',[
+  ['Ensalada de pepinos china','中式黃瓜沙拉','con ajonjolí y jengibre',140],
+  ['Vegetales al tempura','天婦羅蔬菜','sazonadas con 5 especias chinas',150]]],
+ ['蛋白質 // PROTEÍNAS',[
+  ['Pollo a la naranja (clásico / spicy)','橘子雞','crujiente en salsa agridulce sobre arroz',240],
+  ['Pollo a la ciruela','梅子燉雞','crujiente bañado con salsa de ciruela, sobre arroz',240],
+  ['Cerdo a la piña','鳳梨炒肉','cerdo crujiente en salsa agridulce sobre arroz',260],
+  ['Cerdo con brócoli','綠色花椰菜炒肉','salteado con salsa deliciosa & verdura',260],
+  ['Res Kung Pao','宮保牛肉','c/ glaseado agridulce y especias sobre arroz',280],
+  ['Camarones al curry de coco','椰香咖哩蝦','curry rojo c/ coco sobre arroz, c/ vegetales',280],
+  ['Carnitas coloradas MeiMei','彩色肉串','costilla de cerdo suave y jugosa, sobre arroz',290],
+  ['Alitas coreanas','韓式雞翅','fritas, bañadas en gochujang y miel, c/ aderezo kimchi',280]]],
+ ['麵條和米飯 // FIDEOS Y ARROZ',[
+  ['Pad thai de camarón y cerdo','泰式炒粉','tallarín de arroz, cacahuate y germen de soya',270],
+  ['Chow Mei-Mei','周美美','fideos al wok con cerdo, vegetales, elote baby',260],
+  ['Fideos de arroz con res picantes','辣牛肉米粉','fideos al wok con sirloin marinado y albahaca thai',270],
+  ['Fideos de camote con pollo','雞肉地瓜粉條','salsa agridulce, pollo & mix de vegetales',260],
+  ['Arroz frito de camarón','蝦仁炒飯','con germen de soya y huevo sofrito',260],
+  ['Arroz Tom Yum','冬蔭功飯','frito estilo thai c/ mariscos, 2 huevos fritos y albahaca',320]]],
+ ['額外 // EXTRAS',[
+  ['Arroz de coco tailandés','椰子米','al vapor con jengibre',60],
+  ['Kimchi','泡菜','col napa fermentada con especias',20]]],
+ ['甜點 // LO MEJOR PARA EL FINAL',[
+  ['Bizcocho de chocolate','巧克力蛋糕','suave y calientito, bañado en caramelo con helado',165],
+  ['Mango cheesecake','芒果乳酪蛋糕','bañado con una crema thailandesa de coco',165]]]
+];
+const BAR=[
+ ['无酒精鸡尾酒 // MOCKTAILS',[['Kalpis cereza amarena','',null,130],['Kalpis maracuyá','',null,130],['Maracuyá tonic','',null,130],['Raspberry lemonade','',null,130],['Mandarina tonic','',null,130],['Sandía lychee','',null,130]]],
+ ['雞尾酒 // COCKTAILS BY MEI MEI A.F.!',[['Sandía–lychee','','gin o vodka, sandía fresca con un toque de lychee',200],['Yuzu Collins','','gin & yuzu, muy refrescante!',220],['Martini lychee gin','',null,180],['Kalpis cereza amarena con gin','',null,220],['Kalpis maracuyá con gin','',null,220],['Mandarina spritz','','prosecco & licor de mandarina',200],['Damiana spritz','','prosecco & licor de damiana',200],['Lemon in a Cadillac','','vodka, Grand Marnier, yuzu',220],['Taro Trix','','taro, coco & ron',180],['Black tea vegan sour','','gin, té negro, aquafaba',180],['Mei Mei highball','','gin, vodka o soju, té oolong, limón eureka',180],['Mezcalita ó margarita','','tradicional / jamaica / maracuyá / jengibre / spicy',200],['Gin tonico ó vodka mineral','','frutos rojos / guayaba / pepino menta / maracuyá',200]]],
+ ['經典垃圾 // CLASSIC SH*T!!',[['Amaretto sour (vegan)','',null,180],['Margarita Cadillac','',null,220],['Vermouth clásico','',null,120],['Aperol spritz','',null,200],['Cosmopolitan','',null,180],['Whisky sour','',null,200],['Cuba Bacardi','',null,160],['Hugo spritz','',null,240],['Manhattan','',null,180],['Carajillo','',null,180],['Fernet','',null,160],['Mojito','',null,160],['Negroni','',null,200],['Pisco sour','',null,180],['Moscow mule','',null,180],['Old fashioned','',null,200],['Long Island tea','',null,220],['Mezcal negroni','',null,200],['Espresso martini','',null,180],['Mezcal de la casa','',null,120],['Martini dry / sucio / clásico','',null,180]]],
+ ['啤酒 // CERVEZA',[['Del Mar (marca de la casa) 470 ml','','californian lager / red ale / west coast (IPA)',140],['De Asia 355 ml','','Tsing Tao / Lucky Buddha / Sapporo',140],['Nacionales 355 ml','','Pacífico / Carta Blanca / Negra Modelo',55]]],
+ ['軟性飲料 // SOFT DRINKS',[['Kalpis','','natural ó mineral',65],['Yuzu lemonade','','de los favoritos de la casa!',110],['Té helado Mei Mei','','té de la casa con limón del Mediterráneo',65],['Tés hechos en casa fríos','','negro / jazmín / oolong',65],['Limonada clásica','','natural ó mineral',65],['Sodas','','Coca Cola / Coca Light / Coca Zero / Topo Chico',55],['Sodas Felix','','manzana / guayaba / mandarina / frambuesa / maracuyá',80]]]
+];
+function renderNP(el,data,intro){let h=intro?'<div class="sub">'+intro+'</div>':'';for(const [cat,items] of data){h+='<div class="cat">'+cat+'</div>';for(const [n,cn,d,p] of items){h+='<div class="it"><b>'+n+'</b>'+(cn?'<i>'+cn+'</i>':'')+(d?'<small>'+d+'</small>':'')+'<span class="p">'+p+'</span></div>';}}el.innerHTML=h;}
+renderNP(document.getElementById('np-menu'),MENU,'MEI MEI · COMEDOR ASIÁTICO · 妹妹 · C. Francisco I. Madero 798, Zona Comercial, 23000 La Paz, B.C.S.\nPrecios en pesos, IVA incluido. ¡¡Pregunta por nuestra merch disponible!!');
+renderNP(document.getElementById('np-bar'),BAR,'飲品單 · MENÚ DE BEBIDAS · Mei Mei\nCoctelería de autor y clásicos. Pregunta por el trago de la semana.');
+
+/* ===== photo file system ===== */
+const PHOTOS={"EL COMEDOR": [{"f": "desde_la_calle_viernes.jpg", "src": "img_el_comedor_desde_la_calle_viernes.jpg", "cap": "Desde la calle, viernes", "cn": "紅幕後", "date": "'95 12 05"}, {"f": "mesa_para_seis.jpg", "src": "img_el_comedor_mesa_para_seis.jpg", "cap": "Mesa para seis", "cn": "六人桌", "date": "'95 08 06"}, {"f": "todo_el_menu_de_verano.jpg", "src": "img_el_comedor_todo_el_menu_de_verano.jpg", "cap": "Todo el menú de verano", "cn": "夏季菜單", "date": "'95 07 22"}, {"f": "letrero_neon.jpg", "src": "img_el_comedor_letrero_neon.jpg", "cap": "Letrero, neón", "cn": "霓虹", "date": "'95 07 15"}, {"f": "mei_mei_en_rojo.jpg", "src": "img_el_comedor_mei_mei_en_rojo.jpg", "cap": "Mei Mei en rojo", "cn": "紅", "date": "'95 03 25"}, {"f": "winter_season.jpg", "src": "img_el_comedor_winter_season.jpg", "cap": "Winter season", "cn": "冬季氛圍", "date": "'95 12 02"}, {"f": "la_terraza_10_40_pm.jpg", "src": "img_el_comedor_la_terraza_10_40_pm.jpg", "cap": "La terraza, 10:40 pm", "cn": "露台", "date": "'95 08 14"}, {"f": "la_barra.jpg", "src": "img_el_comedor_la_barra.jpg", "cap": "La barra", "cn": "酒吧", "date": "'95 01 12"}], "PLATILLOS": [{"f": "pollo_naranja.jpg", "src": "img_pollo_naranja.jpg", "cap": "Pollo a la naranja", "cn": "香橙鸡", "date": "'95 11 23"}, {"f": "open_baos.jpg", "src": "img_open_baos.jpg", "cap": "Open baos", "cn": "刈包", "date": "'95 11 23"}, {"f": "wontons.jpg", "src": "img_wontons.jpg", "cap": "Wontons", "cn": "猪肉云吞", "date": "'95 11 24"}, {"f": "chow_meimei.jpg", "src": "img_chow_meimei.jpg", "cap": "Chow Mei-Mei", "cn": "妹妹炒面", "date": "'95 11 24"}, {"f": "siumai_cerdo.jpg", "src": "img_siumai_cerdo.jpg", "cap": "Siu mai de cerdo", "cn": "猪肉烧卖", "date": "'95 11 25"}, {"f": "pollo_coreano.jpg", "src": "img_pollo_coreano.jpg", "cap": "Pollo coreano", "cn": "韩式炸鸡", "date": "'95 11 25"}, {"f": "mini_baos.jpg", "src": "img_mini_baos.jpg", "cap": "Mini baos", "cn": "迷你包子", "date": "'95 11 26"}, {"f": "arroz_tom_yum.jpg", "src": "img_arroz_tom_yum.jpg", "cap": "Arroz Tom Yum", "cn": "冬阴功炒饭", "date": "'95 11 26"}, {"f": "pad_thai.jpg", "src": "img_pad_thai.jpg", "cap": "Pad Thai", "cn": "泰式炒河粉", "date": "'95 11 27"}, {"f": "pollo_ciruela.jpg", "src": "img_pollo_ciruela.jpg", "cap": "Pollo a la ciruela", "cn": "梅子鸡", "date": "'95 11 27"}, {"f": "rollito.jpg", "src": "img_rollito.jpg", "cap": "Rollito primavera", "cn": "春卷", "date": "'95 11 28"}, {"f": "siumai_callo.jpg", "src": "img_siumai_callo.jpg", "cap": "Siu mai de callo", "cn": "扇贝烧卖", "date": "'95 11 28"}, {"f": "mise_en_place.jpg", "src": "img_platillos_mise_en_place.jpg", "cap": "Mise en place", "cn": "備料", "date": "'95 07 28"}, {"f": "fideos_de_arroz_saltea.jpg", "src": "img_platillos_fideos_de_arroz_saltea.jpg", "cap": "Fideos de arroz salteados", "cn": "炒河粉", "date": "'95 05 01"}, {"f": "dumplings_de_camaron.jpg", "src": "img_platillos_dumplings_de_camaron.jpg", "cap": "Dumplings de camarón", "cn": "蝦餃", "date": "'95 04 08"}, {"f": "alitas_coreanas.jpg", "src": "img_platillos_alitas_coreanas.jpg", "cap": "Alitas coreanas", "cn": "韓式雞翅", "date": "'95 03 25"}, {"f": "arroz_tom_yum.jpg", "src": "img_platillos_arroz_tom_yum.jpg", "cap": "Arroz Tom Yum", "cn": "冬蔭炒飯", "date": "'95 03 10"}, {"f": "pad_thai_de_camaron_y_.jpg", "src": "img_platillos_pad_thai_de_camaron_y_.jpg", "cap": "Pad Thai de camarón y cerdo", "cn": "泰式炒河粉", "date": "'95 02 01"}, {"f": "salsa_al_momento.jpg", "src": "img_platillos_salsa_al_momento.jpg", "cap": "Salsa, al momento", "cn": "醬", "date": "'95 11 20"}, {"f": "pollo_a_la_naranja.jpg", "src": "img_platillos_pollo_a_la_naranja.jpg", "cap": "Pollo a la naranja", "cn": "橙汁雞", "date": "'95 08 28"}, {"f": "beef_chow_fun.jpg", "src": "img_platillos_beef_chow_fun.jpg", "cap": "Beef chow fun", "cn": "乾炒牛河", "date": "'95 07 25"}, {"f": "shumai.jpg", "src": "img_platillos_shumai.jpg", "cap": "Shumai", "cn": "燒賣", "date": "'95 07 10"}, {"f": "noodles_del_chef.jpg", "src": "img_platillos_noodles_del_chef.jpg", "cap": "Noodles del chef", "cn": "主廚麵", "date": "'95 07 10"}, {"f": "nem_de_camaron_y_cerdo.jpg", "src": "img_platillos_nem_de_camaron_y_cerdo.jpg", "cap": "Nem de camarón y cerdo", "cn": "蝦豬肉炸春捲", "date": "'95 06 30"}, {"f": "pollo_a_la_naranja_con.jpg", "src": "img_platillos_pollo_a_la_naranja_con.jpg", "cap": "Pollo a la naranja, con arroz", "cn": "橙汁雞飯", "date": "'95 06 24"}], "COCTELES": [{"f": "dos_collins.jpg", "src": "img_cocteles_dos_collins.jpg", "cap": "Dos Collins", "cn": "兩杯", "date": "'95 07 10"}, {"f": "mandarina_spritz.jpg", "src": "img_cocteles_mandarina_spritz.jpg", "cap": "Mandarina Spritz", "cn": "柑橘噴霧", "date": "'95 04 20"}, {"f": "yuzu_collins.jpg", "src": "img_cocteles_yuzu_collins.jpg", "cap": "Yuzu Collins", "cn": "柚子·柯林斯", "date": "'95 04 02"}, {"f": "yuzu_collins_en_la_ter.jpg", "src": "img_cocteles_yuzu_collins_en_la_ter.jpg", "cap": "Yuzu Collins, en la terraza", "cn": "柚子", "date": "'95 06 20"}], "GENTE": [{"f": "hay_cenas_que_se_baila.jpg", "src": "img_gente_hay_cenas_que_se_baila.jpg", "cap": "Hay cenas que se bailan", "cn": "跳舞的晚餐", "date": "'95 12 01"}, {"f": "quien_se_queda_con_el_.jpg", "src": "img_gente_quien_se_queda_con_el_.jpg", "cap": "¿Quién se queda con el último?", "cn": "最後一個", "date": "'95 07 02"}, {"f": "la_chef.jpg", "src": "img_gente_la_chef.jpg", "cap": "La chef", "cn": "主廚", "date": "'95 07 03"}, {"f": "menu_de_verano_pt_1.jpg", "src": "img_gente_menu_de_verano_pt_1.jpg", "cap": "Menú de verano, pt. 1", "cn": "夏季菜單", "date": "'95 06 15"}, {"f": "la_crew.jpg", "src": "img_gente_la_crew.jpg", "cap": "La crew", "cn": "全體人員", "date": "'95 05 30"}], "AFICHES": [{"f": "weekend_rehab.jpg", "src": "img_afiches_weekend_rehab.jpg", "cap": "Weekend rehab", "cn": "週末", "date": "'95 01 20"}, {"f": "veleros_paradiso_mei_m.jpg", "src": "img_afiches_veleros_paradiso_mei_m.jpg", "cap": "Veleros × Paradiso × Mei Mei", "cn": "海報", "date": "'95 04 18"}, {"f": "mei_mei_sabaku.jpg", "src": "img_afiches_mei_mei_sabaku.jpg", "cap": "Mei Mei × Sabaku", "cn": "海報", "date": "'95 03 27"}, {"f": "sumo_series_2_0.jpg", "src": "img_afiches_sumo_series_2_0.jpg", "cap": "Sumo Series 2.0", "cn": "相撲系列", "date": "'95 02 20"}]};
+const TRACKS=[{"file": "afterhours_madero.mp3", "title": "After-hours Madero", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_200254_1485df74-5602-4494-bf05-831eda76540a.mp3"}, {"file": "estrellas_y_cactus.mp3", "title": "Estrellas y Cactus", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201906_6e85cb5f-79c7-451f-8d40-8f23634036bd.mp3"}, {"file": "madero_125.mp3", "title": "Madero 125", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201010_d0b7fedb-6e93-4dde-9f49-21d1b0887a51.mp3"}, {"file": "cortina_roja.mp3", "title": "Cortina roja", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_200248_c6fdc4e7-ade7-421d-b122-3eca74b99a20.mp3"}, {"file": "noche_en_el_malecon.mp3", "title": "Noche en el malecón", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201010_89a2e387-e319-4fca-8493-5327c369b104.mp3"}, {"file": "cuarto_oscuro.mp3", "title": "Cuarto oscuro", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201010_c21bd50a-8ad0-4ece-95da-af7ac8ae5799.mp3"}, {"file": "guzheng_club.mp3", "title": "Guzheng club · 古箏", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201010_6fd48966-4bfe-4768-86ae-45ebcbd0b1cc.mp3"}, {"file": "sol_de_la_paz.mp3", "title": "Sol de La Paz", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201010_b86eb9bb-fe4b-4791-9c79-90e7353eac6c.mp3"}, {"file": "carretera_al_sur.mp3", "title": "Carretera al sur", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201010_2b68bd9f-ac4e-4656-b112-27c75472d342.mp3"}, {"file": "disco_chino.mp3", "title": "Disco chino", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201010_05ef6457-02b0-46e5-ba64-cdc43835b824.mp3"}, {"file": "lluvia_en_madero.mp3", "title": "Lluvia en Madero", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201010_23f94d75-ffdb-4232-a57b-acb7f9195a47.mp3"}, {"file": "comedor_deep.mp3", "title": "Comedor deep", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_201052_d1882f2f-636f-43a8-9698-36f46b2499af.mp3"}, {"file": "piano_2am.mp3", "title": "Piano a las 2 am", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_200302_c52cee24-654f-4b31-b82a-87e33aa360ab.mp3"}, {"file": "shanghai_1935.mp3", "title": "Shanghái 1935 · 上海", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_200235_18d43b21-f3c4-491b-9686-9b50c38a624a.mp3"}, {"file": "tokio_1979.mp3", "title": "Tokio, verano 1979 · 東京", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_200242_07cf3661-1598-412c-8083-52f46721e77e.mp3"}, {"file": "costa_lejana.mp3", "title": "Soñando con una costa lejana", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_102022_29d5de2e-0d06-421a-9ced-f12dd41fc7a9.mp3"}, {"file": "chacha_medianoche.mp3", "title": "Cha-cha-chá de medianoche · 紅簾後", "artist": "DJ Romano", "dur": 90, "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3HZMZ0iAs2p12qD108JvP7e6ef0/hf_20261221_102030_eb1fb84c-8e1c-4c6b-ba7c-95e2b405f15b.mp3"}];
+const VIDEOS=[{"file": "delivery.mp4", "title": "Lo mismo, en tu cocina. · Mei Mei delivery", "src": "media_delivery.mp4"}, {"file": "cenas_que_se_bailan.mp4", "title": "Hay cenas que se bailan. · @meimei.restaurant", "src": "media_cenas_que_se_bailan.mp4"}];
+const FS={
+ 'Mi PC':{type:'root',items:[{n:'C:',t:'drive',p:'C:'}]},
+ 'C:':{type:'dir',items:[{n:'MEIMEI',t:'dir',p:'C:\\MEIMEI'},{n:'PAPELERA',t:'dir',p:'C:\\PAPELERA'},{n:'AUTOEXEC.BAT',t:'txt',p:'C:\\AUTOEXEC.BAT',open:'w-hola'}]},
+ 'C:\\MEIMEI':{type:'dir',items:[{n:'FOTOS',t:'dir',p:'C:\\MEIMEI\\FOTOS'},{n:'Menú.txt',t:'txt',open:'w-menu'},{n:'Bebidas.txt',t:'txt',open:'w-bar'},{n:'léeme.txt',t:'txt',open:'w-hola'},{n:'readme_en.txt',t:'txt',open:'w-en'},{n:'delivery.mp4',t:'vid',vid:0},{n:'cenas_que_se_bailan.mp4',t:'vid',vid:1},{n:'Reservar.exe',t:'exe',open:'w-reservar'},{n:'Buscaminas.exe',t:'exe',open:'w-mines'},{n:'Solitario.exe',t:'exe',open:'w-sol'},{n:'MeiAmp.exe',t:'exe',open:'w-amp'},{n:'MÚSICA',t:'dir',p:'C:\\MEIMEI\\MUSICA'}]},
+ 'C:\\MEIMEI\\MUSICA':{type:'dir',items:TRACKS.map((t,i)=>({n:t.file,t:'mp3',track:i}))},
+ 'C:\\MEIMEI\\FOTOS':{type:'dir',items:Object.keys(PHOTOS).map(k=>({n:k,t:'dir',p:'C:\\MEIMEI\\FOTOS\\'+k}))},
+ 'C:\\PAPELERA':{type:'dir',items:[{n:'Dan Dan Noodles.txt',t:'del'},{n:'Butter Chicken.txt',t:'del'},{n:'Mango sticky rice.txt',t:'del'},{n:'Fideos chinos.txt',t:'del'},{n:'dragones_y_farolitos.bmp',t:'del'}]}
+};
+for(const k in PHOTOS){FS['C:\\MEIMEI\\FOTOS\\'+k]={type:'dir',items:PHOTOS[k].map((ph,i)=>({n:ph.f,t:'img',src:ph.src,cap:ph.cap,cn:ph.cn,date:ph.date,album:k,idx:i}))};}
+const ICO={drive:'<svg viewBox="0 0 16 16"><rect x="1" y="5" width="14" height="6" fill="#c0c0c0" stroke="#000"/><circle cx="12" cy="8" r="1" fill="#0f0"/></svg>',
+ dir:'<svg viewBox="0 0 16 16"><path d="M1 4h5l1 1h8v9H1z" fill="#f8db21" stroke="#000"/><rect x="1" y="7" width="14" height="7" fill="#e8c200"/></svg>',
+ txt:'<svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6M5 10h4" stroke="#000"/></svg>',
+ exe:'<svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" fill="#c0c0c0" stroke="#000"/><rect x="2" y="2" width="12" height="3" fill="#e41f28"/><rect x="4" y="7" width="8" height="5" fill="#fff" stroke="#808080"/></svg>',
+ vid:'<svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#000" stroke="#808080"/><path d="M6 5v6l5-3z" fill="#f8db21"/></svg>',
+ mp3:'<svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" fill="#1b1b1b" stroke="#000"/><rect x="3" y="9" width="2" height="4" fill="#0f0"/><rect x="6" y="6" width="2" height="7" fill="#0f0"/><rect x="9" y="3" width="2" height="10" fill="#ff0"/><rect x="12" y="7" width="2" height="6" fill="#f00"/></svg>',
+ del:'<svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#eee" stroke="#808080"/><path d="M5 5l6 6M11 5l-6 6" stroke="#e41f28" stroke-width="1.5"/></svg>'};
+let xpath='Mi PC',xhist=[];
+function xrender(){const d=FS[xpath];const g=document.getElementById('xgrid');g.innerHTML='';
+ document.getElementById('xaddr').textContent=xpath;document.getElementById('xtitle').textContent=xpath==='Mi PC'?'Mi PC':xpath;
+ d.items.forEach(it=>{const b=document.createElement('button');b.className='xi';b.innerHTML=(it.t==='img'?'<img class="th" loading="lazy" decoding="async" src="'+it.src+'" alt="">':ICO[it.t])+'<span>'+it.n+'</span>';
+  b.onclick=()=>{[...g.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');document.getElementById('xstat').textContent=it.t==='img'?(it.cap+' · '+it.date):it.n;};
+  b.ondblclick=()=>xact(it);b.onkeydown=e=>{if(e.key==='Enter')xact(it)};
+  if(matchMedia('(pointer:coarse)').matches){b.onclick=()=>xact(it);}
+  g.appendChild(b);});
+ document.getElementById('xstat').textContent=d.items.length+' objeto'+(d.items.length===1?'':'s');
+ const tr=document.getElementById('xtree');tr.innerHTML='';[['Mi PC','Mi PC'],['C:','  C:'],['C:\\MEIMEI','    MEIMEI'],['C:\\MEIMEI\\FOTOS','      FOTOS'],...Object.keys(PHOTOS).map(k=>['C:\\MEIMEI\\FOTOS\\'+k,'        '+k]),['C:\\MEIMEI\\MUSICA','      MÚSICA'],['C:\\PAPELERA','    PAPELERA']].forEach(([p,l])=>{const e=document.createElement('div');e.textContent=l.replace(/ /g,'\u00a0');e.className=p===xpath?'on':'';e.onclick=()=>xgo(p);tr.appendChild(e);});}
+function xgo(p){if(!FS[p])return;xhist.push(xpath);xpath=p;xrender();}
+function xact(it){if(it.t==='dir'||it.t==='drive')xgo(it.p);else if(it.t==='img')viewPhoto(it.album,it.idx);else if(it.t==='mp3'){ampPlay(it.track);open('w-amp');}else if(it.t==='vid'){mpOpen(it.vid);}else if(it.t==='del')dialog('Papelera','"'+it.n.replace('.txt','')+'" salió del menú. Lo que no se queda, se recicla.');else if(it.open)open(it.open);}
+document.getElementById('xback').onclick=()=>{if(xhist.length){xpath=xhist.pop();xrender();}};
+document.getElementById('xup').onclick=()=>{if(xpath==='Mi PC')return;const i=xpath.lastIndexOf('\\');xgo(i<0?'Mi PC':(i===2?'C:':xpath.slice(0,i)));};
+let vAlbum=null,vIdx=0;
+function viewPhoto(album,i){const list=PHOTOS[album];vAlbum=album;vIdx=(i+list.length)%list.length;const ph=list[vIdx];
+ document.getElementById('viewer').innerHTML='<figure class="foto"><div class="im"><img src="'+ph.src+'" alt="'+ph.cap+'"><span class="stamp">'+ph.date+'</span></div><figcaption><span>'+ph.cap+'</span><i>'+(ph.cn||'')+'</i></figcaption></figure>';
+ document.getElementById('vtitle').textContent=ph.f+' · Visor de imágenes';document.getElementById('vstat').textContent=(vIdx+1)+' de '+list.length+' · '+album;open('w-view');}
+document.getElementById('vprev').onclick=()=>vAlbum&&viewPhoto(vAlbum,vIdx-1);document.getElementById('vnext').onclick=()=>vAlbum&&viewPhoto(vAlbum,vIdx+1);
+
+/* ===== window manager ===== */
+const desk=document.getElementById('desk'),tasks=document.getElementById('tasks'),smenu=document.getElementById('smenu'),start=document.getElementById('start');
+const wins=[...document.querySelectorAll('.win')];let z=20;
+const mobile=()=>matchMedia('(max-width:640px)').matches;
+function focus(w){wins.forEach(x=>x.classList.remove('active'));w.classList.add('active');w.style.zIndex=++z;renderTasks();}
+function open(id){const w=document.getElementById(id);if(!w)return;if(!w.classList.contains('open'))snd.click();w.classList.add('open');delete w.dataset.min;if(mobile()){wins.forEach(x=>{if(x!==w)x.classList.remove('open')});}focus(w);smenu.classList.remove('on');start.classList.remove('on');if(id==='w-mines'&&!ms.started)msNew();if(id==='w-sol'&&!sol.dealt)solNew();}
+function close(w){w.classList.remove('open','active');delete w.dataset.min;snd.click();if(w.id==='w-mp'){const v=document.querySelector('#mp video');if(v)v.pause();}if(w.id==='w-sol'){clearInterval(sol.timer);}renderTasks();const last=wins.filter(x=>x.classList.contains('open')).pop();if(last)focus(last);}
+function minw(w){w.classList.remove('open','active');w.dataset.min='1';renderTasks();}
+function renderTasks(){tasks.innerHTML='';wins.filter(w=>w.classList.contains('open')||w.dataset.min).forEach(w=>{const b=document.createElement('button');b.textContent=w.dataset.title;b.className=w.classList.contains('active')&&w.classList.contains('open')?'on':'';b.onclick=()=>{if(w.classList.contains('active')&&w.classList.contains('open'))minw(w);else open(w.id)};tasks.appendChild(b)});}
+function dialog(title,msg){snd.ding();const w=document.getElementById('w-about');w.querySelector('.t').textContent=title;w.querySelector('.dlg').innerHTML='<p style="margin:6px auto 12px">'+msg+'</p><button class="btn primary" data-close>Aceptar</button>';open('w-about');}
+document.addEventListener('click',e=>{const xo=e.target.closest('[data-xopen]');if(xo){e.preventDefault();xgo(xo.dataset.xopen);open('w-pc');return;}
+ const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open);return;}
+ const c=e.target.closest('[data-close]');if(c){close(c.closest('.win'));return;}
+ const m=e.target.closest('[data-min]');if(m){minw(m.closest('.win'));return;}
+ const mx=e.target.closest('[data-max]');if(mx){mx.closest('.win').classList.toggle('max');snd.click();return;}
+ const sm=e.target.closest('#smenu li.m');if(sm&&!e.target.closest('#smenu li.m li:not(.m)')){e.stopPropagation();const was=sm.classList.contains('on');[...sm.parentElement.querySelectorAll('li.m')].forEach(x=>{if(x!==sm&&!x.contains(sm))x.classList.remove('on')});sm.classList.toggle('on',!was);return;}
+ const w=e.target.closest('.win');if(w)focus(w);
+ if(!e.target.closest('#smenu')&&!e.target.closest('#start')){smenu.classList.remove('on');start.classList.remove('on');}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('#smenu li,#ctx li')){e.preventDefault();e.target.click();}if(e.key==='Escape'){smenu.classList.remove('on');start.classList.remove('on');ctx.classList.remove('on');}});
+start.onclick=()=>{smenu.classList.toggle('on');start.classList.toggle('on');smenu.querySelectorAll('li.m').forEach(x=>x.classList.remove('on'));snd.click();};
+smenu.addEventListener('mouseover',e=>{if(matchMedia('(pointer:coarse)').matches)return;const li=e.target.closest('#smenu li');if(!li)return;[...li.parentElement.children].forEach(x=>{if(x!==li)x.classList.remove('on')});if(li.classList.contains('m'))li.classList.add('on');});
+/* menú contextual del escritorio */
+const ctx=document.getElementById('ctx');
+desk.addEventListener('contextmenu',e=>{if(e.target.closest('.win'))return;e.preventDefault();ctx.style.left=Math.min(e.clientX,innerWidth-170)+'px';ctx.style.top=Math.min(e.clientY,innerHeight-160)+'px';ctx.classList.add('on');});
+document.addEventListener('click',e=>{const c=e.target.closest('#ctx li');if(c){const a=c.dataset.ctx;if(a==='refresh'){snd.click();desk.style.opacity=.5;setTimeout(()=>desk.style.opacity=1,120);}else if(a==='arrange'){snd.click();}else if(a==='paste'){dialog('Pegar','No hay nada en el portapapeles. Pero sí hay dumplings.');}}ctx.classList.remove('on');});
+/* Ejecutar */
+const RUN={menu:'w-menu','menú':'w-menu',bebidas:'w-bar',bar:'w-bar',fotos:'C:\\MEIMEI\\FOTOS',sol:'w-sol',solitario:'w-sol',winmine:'w-mines',buscaminas:'w-mines',meiamp:'w-amp',winamp:'w-amp',reservar:'w-reservar',delivery:'w-delivery',command:'w-dos',cmd:'w-dos',dos:'w-dos',explorer:'w-pc',mipc:'w-pc',english:'w-en',en:'w-en',nosotros:'w-nosotros',familia:'w-familia',equipo:'w-equipo',visita:'w-visita',ayuda:'w-about',about:'w-about',revelado:'w-revelado',video:'w-mp',musica:'C:\\MEIMEI\\MUSICA','música':'C:\\MEIMEI\\MUSICA',papelera:'C:\\PAPELERA'};
+function runCmd(raw){const k=raw.trim().toLowerCase().replace(/\.exe$|\.txt$/,'');if(!k)return false;const t=RUN[k];if(!t){snd.err();dialog('Ejecutar','No se encuentra "'+raw.trim()+'". Compruebe el nombre y vuelva a intentarlo.');return false;}if(t.startsWith('C:')){xgo(t);open('w-pc');}else if(t==='w-mp'){mpOpen(0);}else open(t);close(document.getElementById('w-run'));return true;}
+document.getElementById('runf').addEventListener('submit',e=>{e.preventDefault();runCmd(document.getElementById('runin').value);});document.getElementById('runok').onclick=()=>runCmd(document.getElementById('runin').value);document.getElementById('runbrowse').onclick=()=>{xgo('C:\\MEIMEI');open('w-pc');};
+/* MS-DOS */
+(function(){const out=document.getElementById('dosout'),inp=document.getElementById('dosin'),dos=document.getElementById('dos');let cwd='C:\\MEIMEI';const pr=document.getElementById('dosprompt');
+ const print=t=>{out.textContent+=t+'\n';dos.scrollTop=dos.scrollHeight;};
+ const list=()=>{const d=FS[cwd]||FS['C:\\MEIMEI'];print(' El volumen de la unidad C es MEIMEI95\n Directorio de '+cwd+'\n');let n=0;d.items.forEach(it=>{const name=(it.n||'').toUpperCase();print((it.t==='dir'||it.t==='drive'?'<DIR>     ':'          ')+name.padEnd(26)+(it.t==='img'?'23-11-95':it.t==='mp3'?'01-01-97':'24-08-95'));n++;});print('        '+n+' archivo(s)\n');};
+ const cmds={help(){print('CD      Cambia de directorio (CD FOTOS, CD .., CD \\)\nDIR     Lista el directorio\nTYPE    Muestra un archivo (TYPE MENU.TXT)\nSTART   Abre un programa (START SOL, START WINMINE, START MEIAMP)\nRESERVAR / DELIVERY / FOTOS / MENU\nVER     Versión\nCLS     Limpia la pantalla\nEXIT    Cierra la ventana');},
+  dir(){list();},ver(){print('\nMei Mei 95 [Versión 4.00.950] · 妹妹食堂\n');},cls(){out.textContent='';},exit(){close(document.getElementById('w-dos'));},
+  cd(a){if(!a||a==='\\'){cwd='C:';}else if(a==='..'){const i=cwd.lastIndexOf('\\');cwd=i<0||i===2?'C:':cwd.slice(0,i);}else{const d=FS[cwd];const it=d&&d.items.find(x=>x.n.toUpperCase()===a.toUpperCase()&&(x.t==='dir'||x.t==='drive'));if(it){cwd=it.p;}else print('No se encuentra el directorio: '+a);}pr.textContent=cwd+'>';},
+  type(a){a=(a||'').toUpperCase();if(/MEN/.test(a)){MENU.forEach(([c,items])=>{print('\n'+c);items.forEach(([n,cn,d,p])=>print('  '+n.padEnd(40)+'$'+p));});}else if(/BEB|BAR/.test(a)){BAR.forEach(([c,items])=>{print('\n'+c);items.forEach(([n,cn,d,p])=>print('  '+n.padEnd(40)+'$'+p));});}else if(/LEEME|LÉEME|AUTOEXEC/.test(a)){print(document.querySelector('#w-hola .body').innerText.slice(0,700));}else print('No se encuentra el archivo: '+a);},
+  start(a){if(!runCmd(a||''))print('Programa no encontrado.');},menu(){open('w-menu');},reservar(){open('w-reservar');},delivery(){open('w-delivery');},fotos(){xgo('C:\\MEIMEI\\FOTOS');open('w-pc');},sol(){open('w-sol');},winmine(){open('w-mines');},meiamp(){open('w-amp');},win(){dialog('MS-DOS','Ya está en Mei Mei 95.');},format(){print('¿Formatear la unidad C:? Jamás. Ahí está el menú.');},echo(a){print(a||'');}};
+ inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const line=inp.value;inp.value='';print(pr.textContent+line);const [c,...rest]=line.trim().split(/\s+/);const k=(c||'').toLowerCase();if(!k)return;if(cmds[k])cmds[k](rest.join(' '));else{snd.err();print('"'+c+'" no se reconoce como un comando interno o externo,\nprograma o archivo por lotes ejecutable.');}print('');});
+ dos.addEventListener('click',()=>inp.focus());const _o2=open;open=function(id){_o2(id);if(id==='w-dos')setTimeout(()=>inp.focus(),50);if(id==='w-run')setTimeout(()=>{const r=document.getElementById('runin');r.value='';r.focus();},50);};})();
+/* Sugerencia del día */
+const TIPS=['Mei Mei abre de martes a domingo, de 5:00 a 11:00 pm. La última reserva entra a las 10:00 pm.','Para reservar, llame al 612 379 0611 o escriba por Instagram a @meimei.restaurant.','Estamos detrás de la cortina roja, arriba de made. Si no la encuentra, pregunte abajo.','Puede cambiar el revelado de todas las fotos en Panel de control → Revelado.','En el Símbolo de MS-DOS, escriba TYPE MENU.TXT para ver la carta sin salir de la consola.','El Solitario se juega igual que en 1995: arrastre, o haga clic en una carta para mandarla a la base.','Si deja la computadora quieta 10 segundos, aparecerá el protector de pantalla. Toque para volver.','MeiAmp tiene ecualizador de 10 bandas. Sí, funciona de verdad.','Los platillos del menú de verano que ya no están viven en la Papelera.','Ejecutar… acepta: menu, bebidas, fotos, sol, winmine, meiamp, reservar, delivery, command.'];
+let tipI=Math.random()*TIPS.length|0;const showTip=()=>document.getElementById('tip').textContent=TIPS[tipI%TIPS.length];showTip();document.getElementById('nexttip').onclick=()=>{tipI++;showTip();};
+document.getElementById('wshow').onchange=function(){try{localStorage.setItem('mm95-welcome',this.checked?'1':'0')}catch(e){}};
+try{if(localStorage.getItem('mm95-welcome')==='0'){document.getElementById('wshow').checked=false;close(document.getElementById('w-hola'));}}catch(e){}
+document.getElementById('shutdown').onclick=()=>{open('w-off');};
+document.getElementById('offok').onclick=()=>{const v=document.querySelector('input[name=off]:checked').value;if(v==='dinner'){close(document.getElementById('w-off'));open('w-reservar');return;}if(v==='reboot'){location.reload();return;}wins.forEach(close);snd.bye();const b=document.getElementById('boot');b.classList.remove('off','ready');b.querySelector('.pb').style.display='none';document.getElementById('boottxt').innerHTML='<span class="off-orange">Ahora puede apagar el equipo.<br>O venir a cenar.</span>';b.querySelector('img').style.display='none';b.querySelector('small').style.display='none';document.getElementById('dos0').style.display='none';setTimeout(()=>{b.classList.add('off');b.querySelector('.pb').style.display='';b.querySelector('img').style.display='';b.querySelector('small').style.display='';document.getElementById('boottxt').textContent='Mei Mei 95 está listo.';open('w-hola');},3200);};
+wins.forEach(w=>{const tb=w.querySelector('.tb');let sx,sy,ox,oy,drag=false;
+ tb.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON'||mobile())return;drag=true;sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop;tb.setPointerCapture(e.pointerId);focus(w);});
+ tb.addEventListener('pointermove',e=>{if(!drag)return;w.style.left=Math.max(0,Math.min(desk.clientWidth-80,ox+e.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(desk.clientHeight-40,oy+e.clientY-sy))+'px';});
+ tb.addEventListener('pointerup',()=>drag=false);tb.addEventListener('pointercancel',()=>drag=false);});
+function clamp(){if(mobile())return;wins.forEach(w=>{if(w.offsetLeft+w.offsetWidth>desk.clientWidth)w.style.left=Math.max(0,desk.clientWidth-w.offsetWidth-8)+'px';if(w.offsetTop+120>desk.clientHeight)w.style.top=Math.max(0,desk.clientHeight-160)+'px';});}
+addEventListener('resize',clamp);
+function tick(){const t=new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',timeZone:'America/Mazatlan'});document.getElementById('clock').textContent=t;document.getElementById('savercl').textContent=t;}
+tick();setInterval(tick,15000);
+const names={'mode-mood':'In the Mood','mode-chungking':'Chungking','mode-days':'Días salvajes','mode-plain':"Shanghái '35"};
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{desk.className=r.value;document.getElementById('mode-name').textContent='Revelado: '+names[r.value];try{localStorage.setItem('mm95-mode',r.value)}catch(e){}}));
+try{const m=localStorage.getItem('mm95-mode');if(m&&names[m]){desk.className=m;const r=document.querySelector('input[value="'+m+'"]');if(r)r.checked=true;document.getElementById('mode-name').textContent='Revelado: '+names[m];}}catch(e){}
+function setTheme(t){const r=document.documentElement.style;if(t==='classic'){r.setProperty('--title','#000080');r.setProperty('--title2','#1084d0');r.setProperty('--tfg','#fff');}else{r.removeProperty('--title');r.removeProperty('--title2');r.removeProperty('--tfg');}try{localStorage.setItem('mm95-theme',t)}catch(e){}}
+document.querySelectorAll('input[name=theme]').forEach(r=>r.addEventListener('change',()=>setTheme(r.value)));
+try{const t=localStorage.getItem('mm95-theme');if(t==='classic'){setTheme(t);document.querySelector('input[name=theme][value=classic]').checked=true;}}catch(e){}
+document.getElementById('copytel').onclick=function(){const t='612 379 0611';const done=()=>{this.textContent='Copiado';setTimeout(()=>this.textContent='Copiar',1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>{const s=getSelection(),r=document.createRange();r.selectNodeContents(document.getElementById('telnum'));s.removeAllRanges();s.addRange(r);});}else done();};
+document.getElementById('f-equipo').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const g=id=>f.querySelector('#'+id).value.trim();const carta=g('eq-carta');const ok=f.checkValidity()&&carta.length>=400;const msg=document.getElementById('eq-msg');if(!ok){snd.err();msg.textContent=carta.length<400?'La carta necesita al menos 400 caracteres ('+carta.length+').':'Falta algo: revisa los campos.';return;}
+ const body=['Nombre: '+g('eq-nombre'),'Teléfono: '+g('eq-tel'),'Correo: '+g('eq-mail'),'Vive en La Paz: '+g('eq-vive'),'Tipo: '+g('eq-tipo'),'Área: '+g('eq-area'),'','Carta:',carta,'','(Adjunta tu CV a este correo antes de enviarlo.)'].join('\n');
+ location.href='mailto:hola@madepizzabar.com?subject='+encodeURIComponent('Solicitud Mei Mei · '+g('eq-area')+' · '+g('eq-nombre'))+'&body='+encodeURIComponent(body);snd.ding();msg.textContent='Se abrió tu correo con la solicitud lista: adjunta el CV y envíala. Contestamos siempre.';});
+
+/* media player */
+const mp={i:-1,urls:{}};
+function mpSrc(i){if(mp.urls[i])return mp.urls[i];let src=VIDEOS[i].src;try{if(src.startsWith('data:')){const bin=atob(src.split(',')[1]);const u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);src=URL.createObjectURL(new Blob([u8],{type:'video/mp4'}));}}catch(e){}mp.urls[i]=src;return src;}
+function mpOpen(i,autoplay){const v=document.getElementById('mpv');if(!v||!VIDEOS.length)return;i=i||0;if(mp.i!==i){mp.i=i;v.src=mpSrc(i);document.getElementById('mptitle').textContent='Reproductor multimedia · '+VIDEOS[i].file;document.getElementById('mpstat').textContent=VIDEOS[i].title;}
+ document.querySelectorAll('#w-mp [data-vid]').forEach(x=>x.style.fontWeight=+x.dataset.vid===i?'700':'400');open('w-mp');if(autoplay!==false){v.play().catch(()=>{});}}
+(function(){const v=document.getElementById('mpv');if(!v)return;const stat=document.getElementById('mpstat');if(matchMedia('(pointer:coarse)').matches){v.setAttribute('controls','');v.setAttribute('webkit-playsinline','');}
+ v.addEventListener('error',()=>{stat.textContent='No se pudo reproducir el video en este navegador (código '+(v.error&&v.error.code)+').';});
+ const play=document.getElementById('mpplay');const toggle=()=>{if(mp.i<0){mpOpen(0);return;}if(v.paused){v.play().then(()=>{stat.textContent=VIDEOS[mp.i].title;}).catch(e=>{stat.textContent='Toca ▶ otra vez para reproducir ('+e.name+')';});}else{v.pause();}};play.onclick=toggle;v.onclick=toggle;document.getElementById('mpmenu-play').onclick=toggle;
+ document.querySelectorAll('#w-mp [data-vid]').forEach(x=>x.onclick=()=>mpOpen(+x.dataset.vid));
+ document.getElementById('mpstop').onclick=()=>{v.pause();v.currentTime=0;};document.getElementById('mpmute').onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔈'};
+ v.addEventListener('timeupdate',()=>{document.getElementById('mpseek').style.width=(v.duration?v.currentTime/v.duration*100:0)+'%'});v.addEventListener('ended',()=>{play.textContent='▶';if(mp.i<VIDEOS.length-1)mpOpen(mp.i+1);});v.addEventListener('play',()=>play.textContent='❚❚');v.addEventListener('pause',()=>play.textContent='▶');
+ document.querySelectorAll('[data-open="w-mp"]').forEach(b=>{b.removeAttribute('data-open');b.addEventListener('click',e=>{e.preventDefault();mpOpen(mp.i<0?0:mp.i);});});})();
+
+/* screensaver */
+const saver=document.getElementById('saver');let idleT;let saverRAF;let saverKind='pipes';
+const SC=document.getElementById('saverc'),SG=SC.getContext('2d');
+try{saverKind=localStorage.getItem('mm95-saver')||'pipes'}catch(e){}
+const SAVERS={
+ /* --- Tuberías 3D: paseo aleatorio en una retícula 3D, proyección isométrica, tubos con brillo --- */
+ pipes(){const W=SC.width=innerWidth,H=SC.height=innerHeight;SG.fillStyle='#000';SG.fillRect(0,0,W,H);
+  const cell=Math.max(18,Math.min(W,H)/17),GX=16,GY=9,GZ=16;const used=new Set();const cols=['#e41f28','#f8db21','#006d4d','#039cca','#fff9e6','#c0c0c0','#ff8a00'];
+  const pr=(x,y,z)=>[W/2+(x-z)*cell*.86,H/2+(x+z-GX)*cell*.5-(y-GY/2)*cell];const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  let pipes=[],segs=0;const sph=(x,y,z,c,r)=>{const [px,py]=pr(x,y,z);const g=SG.createRadialGradient(px-r*.35,py-r*.35,r*.1,px,py,r);g.addColorStop(0,'#fff');g.addColorStop(.3,c);g.addColorStop(1,'#000');SG.fillStyle=g;SG.beginPath();SG.arc(px,py,r,0,7);SG.fill();};
+  const tube=(a,b,c)=>{const [x1,y1]=pr(...a),[x2,y2]=pr(...b);const w=cell*.62;SG.lineCap='round';SG.strokeStyle='#000';SG.lineWidth=w+2;SG.beginPath();SG.moveTo(x1,y1);SG.lineTo(x2,y2);SG.stroke();SG.strokeStyle=c;SG.lineWidth=w;SG.beginPath();SG.moveTo(x1,y1);SG.lineTo(x2,y2);SG.stroke();SG.strokeStyle='rgba(255,255,255,.45)';SG.lineWidth=w*.3;SG.beginPath();SG.moveTo(x1-w*.2,y1-w*.25);SG.lineTo(x2-w*.2,y2-w*.25);SG.stroke();};
+  const newPipe=()=>{let x,y,z,t=0;do{x=Math.random()*GX|0;y=Math.random()*GY|0;z=Math.random()*GZ|0;}while(used.has(x+','+y+','+z)&&t++<50);used.add(x+','+y+','+z);const c=cols[Math.random()*cols.length|0];sph(x,y,z,c,cell*.42);return {x,y,z,d:dirs[Math.random()*6|0],c,n:0};};
+  for(let k=0;k<3;k++)pipes.push(newPipe());
+  let tick=0;function step(){if(++tick%6===0)pipes.forEach((p,i)=>{let d=p.d;if(Math.random()<.14||p.n>9){const cand=dirs.filter(q=>!(q[0]===-d[0]&&q[1]===-d[1]&&q[2]===-d[2]));d=cand[Math.random()*cand.length|0];}
+    let nx=p.x+d[0],ny=p.y+d[1],nz=p.z+d[2];let tries=0;while((nx<0||ny<0||nz<0||nx>=GX||ny>=GY||nz>=GZ||used.has(nx+','+ny+','+nz))&&tries++<8){d=dirs[Math.random()*6|0];nx=p.x+d[0];ny=p.y+d[1];nz=p.z+d[2];}
+    if(tries>=8){pipes[i]=newPipe();return;}
+    if(d!==p.d)sph(p.x,p.y,p.z,p.c,cell*.4);tube([p.x,p.y,p.z],[nx,ny,nz],p.c);used.add(nx+','+ny+','+nz);p.x=nx;p.y=ny;p.z=nz;p.d=d;p.n++;segs++;});
+   if(segs>420){segs=0;used.clear();SG.fillStyle='#000';SG.fillRect(0,0,W,H);pipes=[newPipe(),newPipe(),newPipe()];}
+   saverRAF=requestAnimationFrame(step);}step();},
+ /* --- Laberinto 3D: raycasting, ladrillo rojo, techo de plafón, piso de duela; el letrero es Mei Mei --- */
+ maze(){const RW=240,RH=150;SC.width=RW;SC.height=RH;SC.style.imageRendering='pixelated';const N=13;const g=[];for(let y=0;y<N;y++){g.push([]);for(let x=0;x<N;x++)g[y].push(1);}
+  (function carve(x,y){g[y][x]=0;const ds=[[2,0],[-2,0],[0,2],[0,-2]].sort(()=>Math.random()-.5);for(const [dx,dy] of ds){const nx=x+dx,ny=y+dy;if(nx>0&&ny>0&&nx<N-1&&ny<N-1&&g[ny][nx]===1){g[y+dy/2][x+dx/2]=0;carve(nx,ny);}}})(1,1);
+  const logo=document.querySelector('#brand img');
+  // texturas procedurales
+  const brick=document.createElement('canvas');brick.width=64;brick.height=64;const bg=brick.getContext('2d');bg.fillStyle='#d9d2c5';bg.fillRect(0,0,64,64);for(let r=0;r<4;r++){const off=(r%2)*16;for(let c=-1;c<3;c++){bg.fillStyle=['#a8201a','#b5261f','#9c1d18'][(r+c+9)%3];bg.fillRect(c*32+off+1,r*16+1,30,14);}}
+  const wood=document.createElement('canvas');wood.width=64;wood.height=64;const wg=wood.getContext('2d');for(let i=0;i<64;i++){wg.fillStyle=`hsl(32,55%,${34+Math.sin(i*.9)*6+(i%8===0?-10:0)}%)`;wg.fillRect(0,i,64,1);}
+  const tex=[brick,brick,brick,brick,brick,logo];
+  let px=1.5,py=1.5,ang=0,tx=0,ty=0,moving=0,turning=0;const dirs4=[[1,0],[0,1],[-1,0],[0,-1]];let dir=0;
+  function free(x,y){return g[y]&&g[y][x]===0;}
+  function go(){const cx=Math.round(px-.5),cy=Math.round(py-.5);tx=cx+dirs4[dir][0]+.5;ty=cy+dirs4[dir][1]+.5;moving=1;}
+  function plan(){const l=(dir+3)%4,r=(dir+1)%4;const cx=Math.round(px-.5),cy=Math.round(py-.5);if(free(cx+dirs4[l][0],cy+dirs4[l][1])){dir=l;turning=-1;}else if(free(cx+dirs4[dir][0],cy+dirs4[dir][1])){go();}else if(free(cx+dirs4[r][0],cy+dirs4[r][1])){dir=r;turning=1;}else{dir=(dir+2)%4;turning=1;}}
+  function step(){if(turning){const ta=dir*Math.PI/2;let d=ta-ang;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<.022){ang=ta;turning=0;const cx=Math.round(px-.5),cy=Math.round(py-.5);if(free(cx+dirs4[dir][0],cy+dirs4[dir][1]))go();else plan();}else ang+=Math.sign(d)*.022;}
+   else if(moving){px+=Math.sign(tx-px)*Math.min(.022,Math.abs(tx-px));py+=Math.sign(ty-py)*Math.min(.022,Math.abs(ty-py));if(Math.hypot(tx-px,ty-py)<.03){px=tx;py=ty;moving=0;plan();}}
+   else plan();
+   // render
+   const img=SG.createImageData(RW,RH);const d=img.data;
+   for(let y=0;y<RH/2;y++){for(let x=0;x<RW;x++){const i=(y*RW+x)*4;const t=((x>>3)+(y>>2))%2;d[i]=d[i+1]=d[i+2]=t?215:200;d[i+3]=255;}}
+   for(let y=RH/2;y<RH;y++){const sh=.5+(y-RH/2)/RH;for(let x=0;x<RW;x++){const i=(y*RW+x)*4;const v=(x+y*3)%13===0?120:150;d[i]=v*sh*1.2|0;d[i+1]=v*sh*.75|0;d[i+2]=v*sh*.35|0;d[i+3]=255;}}
+   SG.putImageData(img,0,0);
+   const fov=Math.PI/3;for(let x=0;x<RW;x++){const ra=ang-fov/2+fov*x/RW;const cs=Math.cos(ra),sn=Math.sin(ra);let mx=px|0,my=py|0;const ddx=Math.abs(1/cs),ddy=Math.abs(1/sn);let sx,sy,sdx,sdy;if(cs<0){sx=-1;sdx=(px-mx)*ddx;}else{sx=1;sdx=(mx+1-px)*ddx;}if(sn<0){sy=-1;sdy=(py-my)*ddy;}else{sy=1;sdy=(my+1-py)*ddy;}let side=0,hit=0,n=0;while(!hit&&n++<60){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0;}else{sdy+=ddy;my+=sy;side=1;}if(!g[my]||g[my][mx]!==0)hit=1;}
+    const dist=(side===0?sdx-ddx:sdy-ddy)*Math.cos(ra-ang);const h=Math.min(RH*4,RH/(dist||.01));const y0=RH/2-h/2;const wx=side===0?py+(sdx-ddx)*sn:px+(sdy-ddy)*cs;const u=wx-Math.floor(wx);
+    const ti=((mx*7+my*13+side*3)%11===0)?5:0;const t=tex[ti];const tw=t.width||t.naturalWidth,th=t.height||t.naturalHeight;
+    if(t&&tw){SG.drawImage(t,(u*tw)|0,0,1,th,x,y0,1,h);}if(side){SG.fillStyle='rgba(0,0,0,.25)';SG.fillRect(x,y0,1,h);}const fog=Math.min(.7,dist/14);if(fog>0){SG.fillStyle='rgba(0,0,0,'+fog+')';SG.fillRect(x,y0,1,h);}}
+   saverRAF=requestAnimationFrame(step);}step();},
+ /* --- 妹 volando: como Flying Windows pero con el carácter de la casa --- */
+ fly(){const W=SC.width=innerWidth,H=SC.height=innerHeight;const items=[];for(let i=0;i<40;i++)items.push({x:(Math.random()-.5)*W,y:(Math.random()-.5)*H,z:Math.random()*W,c:['#f8db21','#e41f28','#fff9e6','#039cca'][i%4]});
+  function step(){SG.fillStyle='#000';SG.fillRect(0,0,W,H);items.sort((a,b)=>b.z-a.z);items.forEach(it=>{it.z-=2.2;if(it.z<1){it.z=W;it.x=(Math.random()-.5)*W;it.y=(Math.random()-.5)*H;}const k=300/it.z;const sx=W/2+it.x*k,sy=H/2+it.y*k;const sz=Math.max(8,k*90);SG.font='900 '+sz+'px '+getComputedStyle(document.body).getPropertyValue('--cn');SG.fillStyle=it.c;SG.globalAlpha=Math.min(1,k*1.2);SG.fillText('妹',sx,sy);});SG.globalAlpha=1;saverRAF=requestAnimationFrame(step);}step();}
+};
+function saverOn(kind){if(kind)saverKind=kind;saver.classList.add('on');cancelAnimationFrame(saverRAF);SC.style.imageRendering='';if(matchMedia('(prefers-reduced-motion:reduce)').matches){SC.width=innerWidth;SC.height=innerHeight;SG.fillStyle='#000';SG.fillRect(0,0,SC.width,SC.height);return;}(SAVERS[saverKind]||SAVERS.pipes)();}
+function saverOff(){if(!saver.classList.contains('on'))return;saver.classList.remove('on');cancelAnimationFrame(saverRAF);}
+function idle(){clearTimeout(idleT);saverOff();idleT=setTimeout(()=>saverOn(),10000);}
+['pointerdown','pointermove','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,idle,{passive:true}));idle();
+document.querySelectorAll('[data-saver]').forEach(li=>li.onclick=()=>{const k=li.dataset.saver;try{localStorage.setItem('mm95-saver',k)}catch(e){};smenu.classList.remove('on');start.classList.remove('on');setTimeout(()=>saverOn(k),200);});
+saver.addEventListener('pointerdown',saverOff);
+
+/* ===== Minesweeper (faithful) ===== */
+const ms={w:9,h:9,n:10,grid:[],started:false,over:false,time:0,timer:null,flags:0,first:true};
+const msGrid=document.getElementById('ms-grid');
+function msLcd(id,v){document.getElementById(id).textContent=String(Math.max(-99,Math.min(999,v))).padStart(3,'0');}
+function msNew(w,h,n){if(w){ms.w=w;ms.h=h;ms.n=n;}ms.grid=[];ms.started=true;ms.over=false;ms.first=true;ms.time=0;ms.flags=0;clearInterval(ms.timer);msLcd('ms-time',0);msLcd('ms-mines',ms.n);document.getElementById('ms-face').textContent='🙂';
+ for(let y=0;y<ms.h;y++){ms.grid[y]=[];for(let x=0;x<ms.w;x++)ms.grid[y][x]={m:false,o:false,f:0,n:0};}
+ msGrid.style.gridTemplateColumns=`repeat(${ms.w},auto)`;msGrid.innerHTML='';
+ for(let y=0;y<ms.h;y++)for(let x=0;x<ms.w;x++){const b=document.createElement('button');b.className='c';b.dataset.x=x;b.dataset.y=y;
+  b.addEventListener('click',()=>msOpen(x,y));b.addEventListener('contextmenu',e=>{e.preventDefault();msFlag(x,y)});
+  let lp;b.addEventListener('touchstart',()=>{lp=setTimeout(()=>{msFlag(x,y);lp=null},450)},{passive:true});b.addEventListener('touchend',e=>{if(lp){clearTimeout(lp);}else{e.preventDefault();}});
+  b.addEventListener('mousedown',e=>{if(e.button===0&&!ms.over)document.getElementById('ms-face').textContent='😮'});b.addEventListener('mouseup',()=>{if(!ms.over)document.getElementById('ms-face').textContent='🙂'});
+  msGrid.appendChild(b);}
+ const w2=document.getElementById('w-mines');if(w2.offsetWidth)clamp();}
+function msPlace(sx,sy){let placed=0;while(placed<ms.n){const x=Math.random()*ms.w|0,y=Math.random()*ms.h|0;if(ms.grid[y][x].m||(Math.abs(x-sx)<=1&&Math.abs(y-sy)<=1))continue;ms.grid[y][x].m=true;placed++;}
+ for(let y=0;y<ms.h;y++)for(let x=0;x<ms.w;x++){let c=0;msN(x,y,(a,b)=>{if(ms.grid[b][a].m)c++});ms.grid[y][x].n=c;}
+ ms.timer=setInterval(()=>{ms.time++;msLcd('ms-time',ms.time)},1000);}
+function msN(x,y,fn){for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<ms.w&&b<ms.h)fn(a,b);}}
+function msCell(x,y){return msGrid.children[y*ms.w+x];}
+function msOpen(x,y){if(ms.over)return;const c=ms.grid[y][x];if(c.f===1)return;
+ if(c.o){let f=0;msN(x,y,(a,b)=>{if(ms.grid[b][a].f===1)f++});if(f===c.n)msN(x,y,(a,b)=>{if(!ms.grid[b][a].o&&ms.grid[b][a].f!==1)msOpen(a,b)});return;}
+ if(ms.first){ms.first=false;msPlace(x,y);}
+ if(c.m){msLose(x,y);return;}
+ const st=[[x,y]];while(st.length){const [a,b]=st.pop();const cc=ms.grid[b][a];if(cc.o||cc.f===1)continue;cc.o=true;const el=msCell(a,b);el.classList.add('o');if(cc.n){el.textContent=cc.n;el.classList.add('n'+cc.n);}else msN(a,b,(p,q)=>{if(!ms.grid[q][p].o)st.push([p,q])});}
+ msCheck();}
+function msFlag(x,y){if(ms.over)return;const c=ms.grid[y][x];if(c.o)return;c.f=(c.f+1)%3;const el=msCell(x,y);el.textContent=c.f===1?'🚩':c.f===2?'?':'';el.classList.toggle('f',c.f===1);ms.flags=0;for(const r of ms.grid)for(const q of r)if(q.f===1)ms.flags++;msLcd('ms-mines',ms.n-ms.flags);}
+function msLose(x,y){ms.over=true;snd.boom();clearInterval(ms.timer);document.getElementById('ms-face').textContent='😵';for(let b=0;b<ms.h;b++)for(let a=0;a<ms.w;a++){const c=ms.grid[b][a],el=msCell(a,b);if(c.m&&c.f!==1){el.classList.add('o');el.textContent='💣';}if(!c.m&&c.f===1){el.classList.add('o');el.textContent='✕';}}msCell(x,y).classList.add('m');}
+function msCheck(){for(const r of ms.grid)for(const c of r)if(!c.m&&!c.o)return;ms.over=true;clearInterval(ms.timer);snd.tada();document.getElementById('ms-face').textContent='😎';for(let b=0;b<ms.h;b++)for(let a=0;a<ms.w;a++)if(ms.grid[b][a].m){const el=msCell(a,b);el.textContent='🚩';}msLcd('ms-mines',0);}
+document.getElementById('ms-face').onclick=()=>msNew();document.getElementById('ms-new').onclick=()=>msNew();
+document.getElementById('ms-b').onclick=()=>msNew(9,9,10);document.getElementById('ms-i').onclick=()=>msNew(16,16,40);document.getElementById('ms-e').onclick=()=>msNew(mobile()?16:30,16,mobile()?40:99);
+
+/* ===== Solitaire (Klondike, faithful) ===== */
+const sol={dealt:false,stock:[],waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],draw:1,score:0,time:0,timer:null,hist:[]};
+const SUITS=['♠','♥','♦','♣'],RED={'♥':1,'♦':1};const RANK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const solEl=document.getElementById('sol');
+function solNew(){sol.dealt=true;sol.score=0;sol.time=0;sol.hist=[];clearInterval(sol.timer);sol.timer=setInterval(()=>{sol.time++;document.getElementById('sol-time').textContent='Tiempo: '+sol.time},1000);
+ let d=[];for(const s of SUITS)for(let r=0;r<13;r++)d.push({s,r,up:false});for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]];}
+ sol.found=[[],[],[],[]];sol.tab=[[],[],[],[],[],[],[]];sol.waste=[];for(let i=0;i<7;i++){for(let j=0;j<=i;j++){const c=d.pop();c.up=j===i;sol.tab[i].push(c);}}sol.stock=d;solRender();}
+function cardEl(c,top,left){const e=document.createElement('div');e.className='card '+(c.up?(RED[c.s]?'r':'b'):'back');if(c.up)e.innerHTML=RANK[c.r]+c.s+'<span class="s2">'+c.s+'</span><span class="s">'+c.s+'</span>';e.style.top=(top||0)+'px';if(left)e.style.left=left+'px';return e;}
+function solRender(){const st=document.getElementById('sol-stock');st.innerHTML='';if(sol.stock.length){const e=cardEl({up:false});st.appendChild(e);}else{st.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.5);font-size:30px">○</div>';}
+ const wa=document.getElementById('sol-waste');wa.innerHTML='';const show=sol.waste.slice(-Math.min(sol.draw,sol.waste.length));show.forEach((c,i)=>{const e=cardEl(c,0,i*14);if(i===show.length-1){e.dataset.from='waste';}wa.appendChild(e);});
+ document.querySelectorAll('.slot[data-f]').forEach((f,i)=>{f.innerHTML='';const p=sol.found[i];if(p.length){const e=cardEl(p[p.length-1]);e.dataset.from='f'+i;f.appendChild(e);}else f.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.35);font-size:26px">'+SUITS[i]+'</div>';});
+ const tb=document.getElementById('sol-tab');tb.innerHTML='';sol.tab.forEach((p,i)=>{const col=document.createElement('div');col.className='slot pile';col.dataset.t=i;col.style.height=(72+Math.max(0,p.length-1)*(mobile()?14:18))+'px';p.forEach((c,j)=>{const e=cardEl(c,j*(mobile()?14:18));e.dataset.from='t'+i;e.dataset.j=j;col.appendChild(e);});tb.appendChild(col);});
+ document.getElementById('sol-stat').textContent='Puntos: '+sol.score;document.getElementById('sol-draw').textContent='Robar: '+sol.draw;}
+function solSave(){sol.hist.push(JSON.stringify({s:sol.stock,w:sol.waste,f:sol.found,t:sol.tab,sc:sol.score}));if(sol.hist.length>50)sol.hist.shift();}
+document.getElementById('sol-undo').onclick=()=>{const h=sol.hist.pop();if(!h)return;const o=JSON.parse(h);sol.stock=o.s;sol.waste=o.w;sol.found=o.f;sol.tab=o.t;sol.score=o.sc;solRender();};
+document.getElementById('sol-new').onclick=()=>{snd.shuffle();solNew();};document.getElementById('sol-draw').onclick=()=>{sol.draw=sol.draw===1?3:1;snd.shuffle();solNew();};
+function canFound(c,i){const p=sol.found[i];return p.length?(p[p.length-1].s===c.s&&p[p.length-1].r===c.r-1):c.r===0;}
+function canTab(c,i){const p=sol.tab[i];if(!p.length)return c.r===12;const t=p[p.length-1];return t.up&&!!RED[t.s]!==!!RED[c.s]&&t.r===c.r+1;}
+function take(from){if(from==='waste')return [sol.waste.pop()];if(from[0]==='f')return [sol.found[+from[1]].pop()];const i=+from.slice(1);return null;}
+function solMove(from,j,toType,toIdx){let cards;solSave();
+ if(from==='waste')cards=[sol.waste[sol.waste.length-1]];else if(from[0]==='f')cards=[sol.found[+from[1]].slice(-1)[0]];else cards=sol.tab[+from.slice(1)].slice(j);
+ if(!cards||!cards[0]||!cards[0].up){sol.hist.pop();return false;}
+ let ok=false;if(toType==='f'){ok=cards.length===1&&canFound(cards[0],toIdx);}else ok=canTab(cards[0],toIdx);
+ if(!ok){sol.hist.pop();return false;}
+ if(from==='waste')sol.waste.pop();else if(from[0]==='f'){sol.found[+from[1]].pop();sol.score-=15;}else{const t=sol.tab[+from.slice(1)];t.splice(j);if(t.length&&!t[t.length-1].up){t[t.length-1].up=true;sol.score+=5;}}
+ if(toType==='f'){sol.found[toIdx].push(cards[0]);sol.score+=10;}else{sol.tab[toIdx].push(...cards);if(from==='waste')sol.score+=5;}
+ snd.flip();solRender();if(sol.found.every(p=>p.length===13))solWin();return true;}
+function solAutoOne(c,from,j){for(let i=0;i<4;i++){if(canFound(c,i)){solMove(from,j,'f',i);return true;}}return false;}
+document.getElementById('sol-stock').onclick=()=>{snd.flip();solSave();if(sol.stock.length){for(let i=0;i<sol.draw&&sol.stock.length;i++){const c=sol.stock.pop();c.up=true;sol.waste.push(c);}}else{sol.stock=sol.waste.reverse().map(c=>(c.up=false,c));sol.waste=[];if(sol.draw===1)sol.score=Math.max(0,sol.score-100);}solRender();};
+document.getElementById('sol-auto').onclick=()=>{let moved=true;while(moved){moved=false;const w=sol.waste[sol.waste.length-1];if(w&&solAutoOne(w,'waste'))moved=true;sol.tab.forEach((t,i)=>{const c=t[t.length-1];if(c&&c.up&&solAutoOne(c,'t'+i,t.length-1))moved=true;});}};
+// drag
+let dragS=null;
+solEl.addEventListener('pointerdown',e=>{const el=e.target.closest('.card');if(!el||!el.dataset.from)return;const from=el.dataset.from;const j=+el.dataset.j||0;
+ let cards;if(from[0]==='t'){const t=sol.tab[+from.slice(1)];if(!t[j].up)return;cards=t.slice(j);}else cards=[from==='waste'?sol.waste.slice(-1)[0]:sol.found[+from[1]].slice(-1)[0]];
+ const r=solEl.getBoundingClientRect();const ghost=document.createElement('div');ghost.className='fly';ghost.style.left=(el.getBoundingClientRect().left-r.left)+'px';ghost.style.top=(el.getBoundingClientRect().top-r.top)+'px';
+ cards.forEach((c,k)=>{const ce=cardEl(c,k*(mobile()?14:18));ce.classList.add('drag');ce.style.position='absolute';ghost.appendChild(ce);});solEl.appendChild(ghost);
+ dragS={from,j,ghost,ox:e.clientX,oy:e.clientY,x:parseFloat(ghost.style.left),y:parseFloat(ghost.style.top),el,moved:false};el.style.visibility='hidden';if(from[0]==='t'){const col=el.parentElement;[...col.children].forEach(x=>{if(+x.dataset.j>j)x.style.visibility='hidden'})}
+ solEl.setPointerCapture(e.pointerId);});
+solEl.addEventListener('pointermove',e=>{if(!dragS)return;if(!dragS.moved&&Math.hypot(e.clientX-dragS.ox,e.clientY-dragS.oy)<6)return;dragS.moved=true;dragS.ghost.style.left=(dragS.x+e.clientX-dragS.ox)+'px';dragS.ghost.style.top=(dragS.y+e.clientY-dragS.oy)+'px';});
+solEl.addEventListener('pointerup',e=>{if(!dragS)return;const d=dragS;dragS=null;d.ghost.remove();
+ if(!d.moved){solRender();const c=d.from==='waste'?sol.waste.slice(-1)[0]:d.from[0]==='t'?sol.tab[+d.from.slice(1)][d.j]:null;if(c&&d.from[0]!=='f'&&(d.from==='waste'||d.j===sol.tab[+d.from.slice(1)].length-1))solAutoOne(c,d.from,d.j);return;}
+ const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.dataset&&(x.dataset.t!=null||x.dataset.f!=null));
+ if(t){if(t.dataset.f!=null)solMove(d.from,d.j,'f',+t.dataset.f);else solMove(d.from,d.j,'t',+t.dataset.t);}solRender();});
+solEl.addEventListener('pointercancel',()=>{if(!dragS)return;dragS.ghost.remove();dragS=null;solRender();});
+solEl.addEventListener('lostpointercapture',()=>{if(!dragS)return;dragS.ghost.remove();dragS=null;solRender();});
+function solWin(){clearInterval(sol.timer);snd.tada();document.getElementById('sol-stat').textContent='¡Ganaste! Puntos: '+sol.score;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const r=solEl.getBoundingClientRect();let n=0;const cards=[];sol.found.forEach((p,i)=>p.slice().reverse().forEach(c=>cards.push({c,i})));
+ (function launch(){if(n>=cards.length)return;const {c,i}=cards[n++];const slot=document.querySelector('.slot[data-f="'+i+'"]').getBoundingClientRect();let x=slot.left-r.left,y=slot.top-r.top,vx=(Math.random()-.5)*8,vy=-Math.random()*6;const e=cardEl({...c,up:true});e.classList.add('fly');e.style.position='absolute';solEl.appendChild(e);
+  (function f(){vy+=.5;x+=vx;y+=vy;if(y>r.height-72){y=r.height-72;vy*=-.75;}e.style.left=x+'px';e.style.top=y+'px';if(x<-60||x>r.width+60)return;requestAnimationFrame(f);})();setTimeout(launch,120);})();}
+
+/* ===== sounds (síntesis original, sin samples) ===== */
+const snd=(function(){let ctx=null,muted=false;try{muted=localStorage.getItem('mm95-mute')==='1'}catch(e){}
+ const btn=document.getElementById('snd');const paint=()=>{btn.textContent=muted?'🔇':'🔊'};paint();btn.onclick=()=>{muted=!muted;paint();try{localStorage.setItem('mm95-mute',muted?'1':'0')}catch(e){};if(!muted)S.ding();};
+ function C(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();}if(ctx.state==='suspended')ctx.resume();return ctx;}
+ function tone(f,t0,dur,type,vol,glide){const c=C();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(glide)o.frequency.exponentialRampToValueAtTime(glide,t0+dur);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.05);}
+ function noise(t0,dur,vol,fc){const c=C();if(!c)return;const n=c.sampleRate*dur|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(fc||4000,t0);f.frequency.exponentialRampToValueAtTime(200,t0+dur);const g=c.createGain();g.gain.value=vol;s.connect(f).connect(g).connect(c.destination);s.start(t0);}
+ const S={
+  click(){if(muted)return;const c=C();if(!c)return;tone(1800,c.currentTime,.03,'square',.03);},
+  ding(){if(muted)return;const c=C();if(!c)return;const t=c.currentTime;tone(988,t,.18,'sine',.12);tone(1319,t+.09,.3,'sine',.1);},
+  err(){if(muted)return;const c=C();if(!c)return;const t=c.currentTime;tone(220,t,.22,'square',.06);tone(277,t,.22,'square',.05);},
+  flip(){if(muted)return;const c=C();if(!c)return;noise(c.currentTime,.06,.25,6000);},
+  shuffle(){if(muted)return;const c=C();if(!c)return;for(let i=0;i<7;i++)noise(c.currentTime+i*.05,.05,.2,5000);},
+  boom(){if(muted)return;const c=C();if(!c)return;const t=c.currentTime;noise(t,.6,.6,1200);tone(90,t,.5,'sine',.3,40);},
+  tada(){if(muted)return;const c=C();if(!c)return;const t=c.currentTime;[523,659,784,1047].forEach((f,i)=>{tone(f,t+i*.09,.35,'triangle',.12);});tone(1047,t+.45,.9,'sine',.1);tone(1319,t+.45,.9,'sine',.07);},
+  bye(){if(muted)return;const c=C();if(!c)return;const t=c.currentTime;[784,659,523,392].forEach((f,i)=>tone(f,t+i*.22,.6,'triangle',.1));},
+  chime(){if(muted)return;const c=C();if(!c)return;const t=c.currentTime;
+   /* Arranque v4: misma paleta de instrumentos que los chimes de los 90 (campanas FM tipo DX7, pad con chorus, barrido y reverb de sala), progresión propia que sube y resuelve. ~6.5 s con cola. */
+   const ir=c.createBuffer(2,c.sampleRate*3.8,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.4)*(ch?1:.9);}
+   const rev=c.createConvolver();rev.buffer=ir;const wet=c.createGain();wet.gain.value=.8;const dry=c.createGain();dry.gain.value=.55;const master=c.createGain();master.gain.setValueAtTime(.9,t);
+   const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.25;
+   dry.connect(comp);rev.connect(wet).connect(comp);comp.connect(master).connect(c.destination);
+   const bus=c.createGain();bus.connect(dry);bus.connect(rev);
+   /* campana FM (DX7 "tubular/crystal"): portadora + 2 moduladores (3.5x y 7x), ataque instantáneo, caída larga y brillo que decae antes */
+   const bell=(f,t0,vol,dec,pan)=>{const car=c.createOscillator(),m1=c.createOscillator(),m2=c.createOscillator(),g1=c.createGain(),g2=c.createGain(),g=c.createGain(),p=c.createStereoPanner?c.createStereoPanner():null;
+    car.type='sine';m1.type='sine';m2.type='sine';car.frequency.value=f;m1.frequency.value=f*3.5;m2.frequency.value=f*7.02;
+    g1.gain.setValueAtTime(f*1.9,t0);g1.gain.exponentialRampToValueAtTime(f*.08,t0+dec*.5);g2.gain.setValueAtTime(f*.6,t0);g2.gain.exponentialRampToValueAtTime(f*.02,t0+dec*.3);
+    m1.connect(g1).connect(car.frequency);m2.connect(g2).connect(car.frequency);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.006);g.gain.exponentialRampToValueAtTime(vol*.35,t0+.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dec);
+    if(p){p.pan.value=pan||0;car.connect(g).connect(p).connect(bus);}else car.connect(g).connect(bus);
+    car.start(t0);m1.start(t0);m2.start(t0);car.stop(t0+dec+.1);m1.stop(t0+dec+.1);m2.stop(t0+dec+.1);};
+   /* pad con chorus: 3 voces desafinadas + LFO de vibrato lento, filtro que se abre; acorde propio: Mi♭maj9 → resuelve a Fa (sube un tono) */
+   const padV=(f,t0,t1,vol)=>{[-9,0,8].forEach((cents,k)=>{const o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();o.type=k===1?'triangle':'sawtooth';o.frequency.value=f;o.detune.value=cents;lfo.frequency.value=.9+k*.37;lg.gain.value=3.5;lfo.connect(lg).connect(o.detune);
+     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol*(k===1?1:.45),t0+.7);g.gain.setValueAtTime(vol*(k===1?1:.45),t1-.25);g.gain.linearRampToValueAtTime(.0001,t1);o.connect(g).connect(lp);o.start(t0);lfo.start(t0);o.stop(t1+.05);lfo.stop(t1+.05);});};
+   const lp=c.createBiquadFilter();lp.type='lowpass';lp.Q.value=.9;lp.frequency.setValueAtTime(380,t);lp.frequency.exponentialRampToValueAtTime(5200,t+2.6);lp.connect(bus);
+   [155.56,233.08,311.13,349.23,466.16].forEach(f=>padV(f,t,t+2.9,.07));          /* Mi♭ maj9 (Mi♭ Si♭ Mi♭ Fa Si♭) */
+   [174.61,261.63,349.23,440.00,523.25].forEach(f=>padV(f,t+2.9,t+4.6,.08));      /* Fa maj (resuelve hacia arriba) */
+   /* campanas: dos arpegios ascendentes (5 + 4 notas), la segunda tanda más aguda y más suave; el remate son dos campanas altas a la vez */
+   const arp1=[311.13,466.16,622.25,932.33,1244.51],arp2=[698.46,1046.50,1396.91,2093.00];
+   arp1.forEach((f,i)=>bell(f,t+.35+i*.19,.17-i*.012,3.2,(i-2)*.25));
+   arp2.forEach((f,i)=>bell(f,t+2.95+i*.17,.11,3.4,(i-1.5)*.3));
+   bell(2793.83,t+3.75,.09,3.2,-.3);bell(3520.00,t+3.75,.06,3.0,.3);
+   /* swoosh ascendente de ruido filtrado, de 300 Hz a 7 kHz, cresce y se corta justo cuando entra el segundo acorde */
+   const n=c.sampleRate*3|0,nb=c.createBuffer(1,n,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<n;i++)nd[i]=Math.random()*2-1;const ns=c.createBufferSource();ns.buffer=nb;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=4;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(7000,t+2.9);const ng=c.createGain();ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.09,t+2.5);ng.gain.linearRampToValueAtTime(.0001,t+2.95);ns.connect(bp).connect(ng).connect(bus);ns.start(t);
+   /* sub que respira debajo del primer acorde */
+   const b=c.createOscillator(),bg=c.createGain();b.type='sine';b.frequency.value=77.78;bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(.16,t+1.2);bg.gain.linearRampToValueAtTime(.0001,t+2.9);b.connect(bg).connect(master);b.start(t);b.stop(t+3);},
+  ctx:C};
+ return S;})();
+document.addEventListener('click',e=>{if(e.target.closest('.menubar span,.btn:not([data-open]):not([data-close]):not([data-xopen])'))snd.click();},true);
+
+/* ===== MeiAmp (estilo clásico del 97: main + EQ real de 10 bandas + lista) ===== */
+const amp={i:0,rep:true,shuf:false,a:(()=>{const a=new Audio();a.crossOrigin='anonymous';a.preload='none';return a;})(),an:null,src:null,raf:0,eq:[],pre:null,pan:null};
+const SPOTIFY_PLAYLIST='https://open.spotify.com/search/mei%20mei%20la%20paz'; /* ← sustituir por el link real de la playlist */
+function ampFmt(s){s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0');}
+function ampList(){const pl=document.getElementById('amp-pl');pl.innerHTML='';TRACKS.forEach((t,i)=>{const d=document.createElement('div');d.className=i===amp.i?'on':'';d.innerHTML='<span>'+(i+1)+'. '+t.title+' - '+t.artist+'</span><span>'+ampFmt(t.dur)+'</span>';d.onclick=()=>ampPlay(i);pl.appendChild(d);});
+ const d=document.createElement('div');d.innerHTML='<span>'+(TRACKS.length+1)+'. California Dreamin\' - The Mamas &amp; the Papas</span><a href="https://open.spotify.com/search/california%20dreamin%27%20the%20mamas%20and%20the%20papas" target="_blank" rel="noopener">Spotify ↗</a>';d.title='Con licencia pendiente: se abre en Spotify';pl.appendChild(d);
+ const tot=TRACKS.reduce((a,t)=>a+t.dur,0);document.getElementById('amp-pltime').textContent=ampFmt(TRACKS[amp.i]?TRACKS[amp.i].dur:0)+' / '+ampFmt(tot);}
+function ampLoad(i){amp.i=(i+TRACKS.length)%TRACKS.length;const t=TRACKS[amp.i];if(!t)return;if(amp.a.dataset.i!==String(amp.i)){let src=t.src;try{if(src.startsWith('data:')){const bin=atob(src.split(',')[1]);const u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);src=URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}));}}catch(e){}amp.a.src=src;amp.a.dataset.i=String(amp.i);}
+ document.getElementById('amp-marq').textContent='*** '+(amp.i+1)+'. '+t.title+' - '+t.artist+' ('+ampFmt(t.dur)+') *** MeiAmp 1.0 · Mei Mei · 妹妹食堂 *** ';ampList();}
+function ampGraph(){const c=snd.ctx();if(!c||amp.an)return;try{amp.src=c.createMediaElementSource(amp.a);amp.an=c.createAnalyser();amp.an.fftSize=128;amp.an.smoothingTimeConstant=.8;amp.pre=c.createGain();amp.pan=c.createStereoPanner?c.createStereoPanner():null;
+ const F=[60,170,310,600,1000,3000,6000,12000,14000,16000];let node=amp.src;node.connect(amp.pre);node=amp.pre;F.forEach(f=>{const q=c.createBiquadFilter();q.type='peaking';q.frequency.value=f;q.Q.value=1.1;q.gain.value=0;node.connect(q);node=q;amp.eq.push(q);});if(amp.pan){node.connect(amp.pan);node=amp.pan;}node.connect(amp.an);amp.an.connect(c.destination);}catch(e){}}
+function ampPlay(i){if(i!=null)ampLoad(i);else if(!amp.a.src)ampLoad(0);ampGraph();amp.a.volume=document.getElementById('amp-vol').value/100;amp.a.play().catch(()=>{});document.getElementById('amp-st').textContent='▶';ampVis();}
+function ampVis(){cancelAnimationFrame(amp.raf);const cv=document.getElementById('amp-vis'),g=cv.getContext('2d');const n=19;const data=new Uint8Array(amp.an?amp.an.frequencyBinCount:64);const peaks=amp.peaks||(amp.peaks=new Array(n).fill(0));
+ (function f(){if(amp.an)amp.an.getByteFrequencyData(data);g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);for(let i=0;i<n;i++){const bin=Math.min(data.length-1,Math.round(Math.pow(i/n,1.6)*data.length));let v=amp.an?data[bin]/255:0;const h=Math.round(v*cv.height);peaks[i]=Math.max(peaks[i]-.25,h);for(let y=0;y<h;y+=2){const yy=cv.height-y-1;g.fillStyle=y<cv.height*.4?'#00ff21':y<cv.height*.7?'#ffff00':'#ff3b1f';g.fillRect(i*6,yy,5,1);}g.fillStyle='#c0c0c0';g.fillRect(i*6,cv.height-Math.round(peaks[i])-1,5,1);}
+ document.getElementById('amp-time').textContent=ampFmt(amp.a.currentTime).padStart(5,'0');if(amp.a.duration&&!amp.seeking)document.getElementById('amp-seek').value=amp.a.currentTime/amp.a.duration*1000;if(!amp.a.paused)amp.raf=requestAnimationFrame(f);})();}
+document.getElementById('amp-b-play').onclick=()=>ampPlay();document.getElementById('amp-b-pause').onclick=()=>{if(amp.a.paused)ampPlay();else{amp.a.pause();document.getElementById('amp-st').textContent='❚❚';}};document.getElementById('amp-b-stop').onclick=()=>{amp.a.pause();amp.a.currentTime=0;document.getElementById('amp-st').textContent='■';ampVis();};
+function ampNext(d){if(amp.shuf&&TRACKS.length>1){let j;do{j=Math.random()*TRACKS.length|0}while(j===amp.i);ampPlay(j);}else ampPlay(amp.i+d);}
+document.getElementById('amp-b-next').onclick=()=>ampNext(1);document.getElementById('amp-b-prev').onclick=()=>ampNext(-1);
+document.getElementById('amp-b-eject').onclick=()=>{xgo('C:\\MEIMEI\\MUSICA');open('w-pc');};
+document.getElementById('amp-rep').onclick=function(){amp.rep=!amp.rep;this.classList.toggle('on',amp.rep);};document.getElementById('amp-shuf').onclick=function(){amp.shuf=!amp.shuf;this.classList.toggle('on',amp.shuf);};
+document.getElementById('amp-eqb').onclick=function(){const w=document.getElementById('w-eq');if(w.classList.contains('open')){close(w);this.classList.remove('on');}else{open('w-eq');this.classList.add('on');}};
+document.getElementById('amp-plb').onclick=function(){const w=document.getElementById('w-pl');if(w.classList.contains('open')){close(w);this.classList.remove('on');}else{open('w-pl');this.classList.add('on');}};
+document.getElementById('amp-vol').oninput=function(){amp.a.volume=this.value/100;};document.getElementById('amp-bal').oninput=function(){if(amp.pan)amp.pan.pan.value=this.value/100;};
+const ampSeek=document.getElementById('amp-seek');ampSeek.onpointerdown=()=>amp.seeking=true;ampSeek.onchange=function(){if(amp.a.duration)amp.a.currentTime=this.value/1000*amp.a.duration;amp.seeking=false;};
+amp.a.addEventListener('ended',()=>{if(amp.i<TRACKS.length-1||amp.rep||amp.shuf)ampNext(1);else{document.getElementById('amp-st').textContent='■';}});amp.a.addEventListener('pause',()=>{cancelAnimationFrame(amp.raf);ampVis();});
+document.getElementById('amp-spot').onclick=()=>window.open(SPOTIFY_PLAYLIST,'_blank','noopener');
+/* EQ: 10 bandas reales */
+(function(){const eq=document.getElementById('amp-eq');['60','170','310','600','1K','3K','6K','12K','14K','16K'].forEach((l,i)=>{const b=document.createElement('div');b.className='band';b.innerHTML='<input type="range" min="-12" max="12" value="0" data-band="'+i+'"><span>'+l+'</span>';eq.appendChild(b);});
+ eq.addEventListener('input',e=>{const r=e.target;if(r.dataset.band!=null){const q=amp.eq[+r.dataset.band];if(q)q.gain.value=+r.value;}else if(r.dataset.pre!=null&&amp.pre){amp.pre.gain.value=Math.pow(10,r.value/20);}});})();
+if(TRACKS.length)ampLoad(0);else document.getElementById('amp-pl').innerHTML='<div>Sin pistas cargadas</div>';
+const _open=open;open=function(id){_open(id);if(id==='w-amp'){const pl=document.getElementById('w-pl');if(!pl.classList.contains('open')&&!pl.dataset.min&&!mobile()){_open('w-pl');_open('w-amp');}if(amp.a.paused&&TRACKS.length&&!amp.a.dataset.user){amp.a.dataset.user='1';ampPlay(amp.i);}}};
+/* MeiAmp sigue sonando aunque cierres la ventana (como Winamp minimizado): se detiene con ■ */
+
+/* boot & init */
+(function(){const b=document.getElementById('boot');const go=()=>{try{const u=document.getElementById('unlock');u.volume=.01;u.play().catch(()=>{});}catch(e){}b.classList.add('off');snd.chime();b.removeEventListener('click',go);};setTimeout(()=>{b.classList.add('ready');document.getElementById('boottxt').textContent='Mei Mei 95 está listo.';},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1500);b.addEventListener('click',go);})();
+if(!mobile()){const w0=document.getElementById('w-hola');w0.style.left=Math.max(130,(desk.clientWidth-480)/2)+'px';w0.style.top=Math.max(40,(desk.clientHeight-340)/2)+'px';}
+xrender();renderTasks();clamp();
+</script>
+</body></html>
