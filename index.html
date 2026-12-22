@@ -310,7 +310,7 @@ legend{padding:0 4px;font-size:14px}
 #saver{position:fixed;inset:0;background:#000;z-index:9400;display:none;overflow:hidden;cursor:none}
 #saver.on{display:block}
 #saver span{position:absolute;font:900 48px var(--cn);color:var(--yellow);text-shadow:0 0 10px rgba(248,219,33,.6);will-change:transform}
-#saver .cl{position:absolute;right:30px;bottom:30px;font:64px var(--lcd);color:#ff9d2e;text-shadow:0 0 8px #ff6a00}
+#saver .cl{position:absolute;right:30px;bottom:30px;font:64px var(--lcd);color:#ff9d2e;text-shadow:0 0 8px #ff6a00}@media (max-width:640px){#saver .cl{font-size:26px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 #saver canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dlg{text-align:center}
 
@@ -860,13 +860,16 @@ const SAVERS={
    if(segs>420){segs=0;used.clear();SG.fillStyle='#000';SG.fillRect(0,0,W,H);pipes=[newPipe(),newPipe(),newPipe()];}
    saverRAF=requestAnimationFrame(step);}step();},
  /* --- Laberinto 3D: raycasting, ladrillo rojo, techo de plafón, piso de duela; el letrero es Mei Mei --- */
- maze(){const RW=240,RH=150;SC.width=RW;SC.height=RH;SC.style.imageRendering='pixelated';const N=13;const g=[];for(let y=0;y<N;y++){g.push([]);for(let x=0;x<N;x++)g[y].push(1);}
+ maze(){const asp=innerWidth/innerHeight;const RW=asp>=1?240:160,RH=Math.round(RW/asp);SC.width=RW;SC.height=RH;SC.style.imageRendering='pixelated';const N=13;const g=[];for(let y=0;y<N;y++){g.push([]);for(let x=0;x<N;x++)g[y].push(1);}
   (function carve(x,y){g[y][x]=0;const ds=[[2,0],[-2,0],[0,2],[0,-2]].sort(()=>Math.random()-.5);for(const [dx,dy] of ds){const nx=x+dx,ny=y+dy;if(nx>0&&ny>0&&nx<N-1&&ny<N-1&&g[ny][nx]===1){g[y+dy/2][x+dx/2]=0;carve(nx,ny);}}})(1,1);
   const logo=document.querySelector('#brand img');
   // texturas procedurales
   const brick=document.createElement('canvas');brick.width=64;brick.height=64;const bg=brick.getContext('2d');bg.fillStyle='#d9d2c5';bg.fillRect(0,0,64,64);for(let r=0;r<4;r++){const off=(r%2)*16;for(let c=-1;c<3;c++){bg.fillStyle=['#a8201a','#b5261f','#9c1d18'][(r+c+9)%3];bg.fillRect(c*32+off+1,r*16+1,30,14);}}
   const wood=document.createElement('canvas');wood.width=64;wood.height=64;const wg=wood.getContext('2d');for(let i=0;i<64;i++){wg.fillStyle=`hsl(32,55%,${34+Math.sin(i*.9)*6+(i%8===0?-10:0)}%)`;wg.fillRect(0,i,64,1);}
-  const tex=[brick,brick,brick,brick,brick,logo];
+  const sign=document.createElement('canvas');sign.width=256;sign.height=256;const sg=sign.getContext('2d');sg.imageSmoothingEnabled=false;
+  const paintSign=()=>{sg.drawImage(brick,0,0,256,256);sg.fillStyle='#3a1a10';sg.fillRect(22,62,212,132);sg.fillStyle='#f8db21';sg.fillRect(30,70,196,116);const lw=logo.naturalWidth||432,lh=logo.naturalHeight||180;const w=176,h=Math.round(w*lh/lw);sg.imageSmoothingEnabled=true;if(lw)sg.drawImage(logo,30+(196-w)/2,70+(116-h)/2,w,h);sg.imageSmoothingEnabled=false;sg.fillStyle='rgba(255,255,255,.35)';sg.fillRect(30,70,196,3);};
+  if(logo.complete&&logo.naturalWidth)paintSign();else logo.addEventListener('load',paintSign,{once:true});
+  const tex=[brick,brick,brick,brick,brick,sign];
   let px=1.5,py=1.5,ang=0,tx=0,ty=0,moving=0,turning=0;const dirs4=[[1,0],[0,1],[-1,0],[0,-1]];let dir=0;
   function free(x,y){return g[y]&&g[y][x]===0;}
   function go(){const cx=Math.round(px-.5),cy=Math.round(py-.5);tx=cx+dirs4[dir][0]+.5;ty=cy+dirs4[dir][1]+.5;moving=1;}
@@ -876,11 +879,11 @@ const SAVERS={
    else plan();
    // render
    const img=SG.createImageData(RW,RH);const d=img.data;
-   for(let y=0;y<RH/2;y++){for(let x=0;x<RW;x++){const i=(y*RW+x)*4;const t=((x>>3)+(y>>2))%2;d[i]=d[i+1]=d[i+2]=t?215:200;d[i+3]=255;}}
+   for(let y=0;y<RH/2;y++){const sh=1-(y/(RH/2))*.55;for(let x=0;x<RW;x++){const i=(y*RW+x)*4;const grout=(x%16===0)||(y%6===0);const v=(grout?168:((x>>4)+(y/6|0))%2?236:228)*sh;d[i]=v|0;d[i+1]=(v*.98)|0;d[i+2]=(v*.9)|0;d[i+3]=255;}}
    for(let y=RH/2;y<RH;y++){const sh=.5+(y-RH/2)/RH;for(let x=0;x<RW;x++){const i=(y*RW+x)*4;const v=(x+y*3)%13===0?120:150;d[i]=v*sh*1.2|0;d[i+1]=v*sh*.75|0;d[i+2]=v*sh*.35|0;d[i+3]=255;}}
    SG.putImageData(img,0,0);
    const fov=Math.PI/3;for(let x=0;x<RW;x++){const ra=ang-fov/2+fov*x/RW;const cs=Math.cos(ra),sn=Math.sin(ra);let mx=px|0,my=py|0;const ddx=Math.abs(1/cs),ddy=Math.abs(1/sn);let sx,sy,sdx,sdy;if(cs<0){sx=-1;sdx=(px-mx)*ddx;}else{sx=1;sdx=(mx+1-px)*ddx;}if(sn<0){sy=-1;sdy=(py-my)*ddy;}else{sy=1;sdy=(my+1-py)*ddy;}let side=0,hit=0,n=0;while(!hit&&n++<60){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0;}else{sdy+=ddy;my+=sy;side=1;}if(!g[my]||g[my][mx]!==0)hit=1;}
-    const dist=(side===0?sdx-ddx:sdy-ddy)*Math.cos(ra-ang);const h=Math.min(RH*4,RH/(dist||.01));const y0=RH/2-h/2;const wx=side===0?py+(sdx-ddx)*sn:px+(sdy-ddy)*cs;const u=wx-Math.floor(wx);
+    const dist=(side===0?sdx-ddx:sdy-ddy)*Math.cos(ra-ang);const h=Math.min(RH*4,(RW*.866)/(dist||.01));const y0=RH/2-h/2;const wx=side===0?py+(sdx-ddx)*sn:px+(sdy-ddy)*cs;let u=wx-Math.floor(wx);if((side===0&&cs<0)||(side===1&&sn>0))u=1-u;
     const ti=((mx*7+my*13+side*3)%11===0)?5:0;const t=tex[ti];const tw=t.width||t.naturalWidth,th=t.height||t.naturalHeight;
     if(t&&tw){SG.drawImage(t,(u*tw)|0,0,1,th,x,y0,1,h);}if(side){SG.fillStyle='rgba(0,0,0,.25)';SG.fillRect(x,y0,1,h);}const fog=Math.min(.7,dist/14);if(fog>0){SG.fillStyle='rgba(0,0,0,'+fog+')';SG.fillRect(x,y0,1,h);}}
    saverRAF=requestAnimationFrame(step);}step();},
