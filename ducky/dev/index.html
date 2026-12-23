@@ -89,6 +89,13 @@ html,body{height:100%;overflow:hidden;background:#7fd3ff;font-family:"Fredoka","
 @media (max-width:640px){.lapbox{font-size:14px;padding:6px 10px}.lapbox b{font-size:18px}.lapbox span{display:none}#mini{width:96px;height:76px}.timebox{top:calc(max(12px,env(safe-area-inset-top)) + 84px);font-size:14px}.itembox{width:60px;height:60px;font-size:30px;border-radius:16px}#mute{transform:translateX(calc(-50% + 70px));width:34px;height:34px;font-size:16px}.credit{display:none}}
 @media (max-height:520px){#title img.wm{width:min(34vw,200px)}#title h1{font-size:22px;margin-top:0}#title p.sub{font-size:12px;margin:2px 0 6px}#chars{gap:8px}.char{width:118px;padding:7px 9px;border-radius:12px}.char b{font-size:15px}.char small{display:none}.char .sw{height:7px;margin-bottom:5px}.btn{margin-top:8px;font-size:20px;padding:10px 30px}#help{display:none}#title{justify-content:space-between}}
 body.touch #help{display:none}body.touch .credit{display:none}
+.fam{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:13px}
+.fam span{opacity:.8;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.fam a{color:#fff;text-decoration:none;background:rgba(0,0,0,.35);padding:5px 12px;border-radius:20px;font-weight:700;border:1px solid rgba(255,255,255,.35)}
+.fam a:hover{background:rgba(255,255,255,.25)}
+.fam a.soon{opacity:.55;border-style:dashed}
+body.touch .fam{margin-top:8px}
+@media (max-height:520px){.fam{display:none}}
 .credit{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-size:11px;opacity:.75;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 </style>
 </head>
@@ -103,8 +110,9 @@ body.touch #help{display:none}body.touch .credit{display:none}
   <p class="sub">Elige piloto · 3 vueltas por el Malecón · derrapa para turbo</p></div>
   <div class="bottom"><div id="chars"></div>
   <button class="btn" id="play">¡A CORRER!</button>
+  <nav class="fam"><span>Familia HV</span><a href="https://madepizzabar.com" target="_blank" rel="noopener">made pizza bar</a><a href="https://meimei.mx" target="_blank" rel="noopener">Mei Mei</a><a href="https://ducky-kart.vercel.app">Ducky</a><a class="soon">Paradiso · pronto</a></nav>
   <div id="help">
-    <span class="kb"><kbd>←</kbd><kbd>→</kbd> dirección · <kbd>↑</kbd> acelerar · <kbd>Espacio</kbd> derrapar (mantén y suelta = turbo) · <kbd>E</kbd> usar item · también con control</span>
+    <span class="kb"><kbd>←</kbd><kbd>→</kbd> dirección · <kbd>↑</kbd> acelerar · <kbd>Espacio</kbd> derrapar (mantén y suelta = turbo) · <kbd>Espacio</kbd> en recta = salto cargado · <kbd>E</kbd> usar item · también con control</span>
   </div></div>
 </div>
 
