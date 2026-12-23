@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>DUCKY KART · La Paz Grand Prix</title>
+<meta name="description" content="Ducky Kart: carreras arcade 3D por el Malecón de La Paz. Ducky, Cow y las bolas de helado. Derrapa, turbo y plátanos. Juega gratis en tu navegador.">
+<meta name="theme-color" content="#ff6a1f">
+<meta property="og:title" content="DUCKY KART · La Paz Grand Prix">
+<meta property="og:description" content="Carreras arcade 3D por el Malecón de La Paz. Derrapa, turbo, plátanos y helado. Juega en tu navegador.">
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#7fd3ff;font-family:"Arial Rounded MT Bold","Nunito","Segoe UI",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#speedlines{position:fixed;inset:-10%;pointer-events:none;opacity:0;transition:opacity .25s;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,0) 0deg 3deg,rgba(255,255,255,.55) 3.4deg 4.2deg,rgba(255,255,255,0) 4.6deg 9deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 36%,#000 78%);mask:radial-gradient(circle at 50% 50%,transparent 36%,#000 78%);animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(9deg)}}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.screen.on{display:flex}
+#title{background:linear-gradient(180deg,rgba(20,40,80,.45),rgba(0,0,0,0) 40%,rgba(0,0,0,0) 60%,rgba(255,106,31,.45));padding:max(16px,env(safe-area-inset-top)) env(safe-area-inset-right) max(14px,env(safe-area-inset-bottom)) env(safe-area-inset-left);justify-content:flex-start}
+#title .top{display:flex;flex-direction:column;align-items:center}
+#title .bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center}
+#title img.wm{width:min(60vw,420px);filter:drop-shadow(0 6px 0 #ff6a1f) drop-shadow(0 10px 24px rgba(0,0,0,.35));image-rendering:pixelated}
+#title h1{font-size:clamp(28px,6vw,64px);letter-spacing:.04em;color:#fff;text-shadow:0 4px 0 #c2410c,0 8px 20px rgba(0,0,0,.4);margin-top:6px;font-style:italic}
+#title h1 span{color:#ffd33d}
+#title p.sub{font-size:clamp(14px,2.4vw,20px);opacity:.95;text-shadow:0 2px 6px rgba(0,0,0,.4);margin:4px 0 18px}
+#chars{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:900px}
+.char{background:rgba(255,255,255,.92);color:#222;border:0;border-radius:16px;padding:10px 12px;width:150px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .12s;text-align:left;font-family:inherit}
+.char:hover{transform:translateY(-2px)}
+.char.on{outline:5px solid #ffd33d;transform:scale(1.05)}
+.char .sw{width:100%;height:10px;border-radius:6px;margin-bottom:8px}
+.char b{display:block;font-size:20px}
+.char small{display:block;font-size:11px;color:#555;line-height:1.25;min-height:28px;margin:3px 0 5px}
+.char .st{display:flex;gap:4px}.char .st i{display:block;flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff6a1f calc(var(--v) * 88%),#e5e5e5 0)}
+.btn{margin-top:12px;background:#ff6a1f;color:#fff;border:0;font:900 clamp(22px,4vw,34px)/1 inherit;padding:16px 46px;border-radius:40px;box-shadow:0 8px 0 #b8400f,0 14px 24px rgba(0,0,0,.3);cursor:pointer;letter-spacing:.04em;font-style:italic;font-family:inherit}
+.btn:active{transform:translateY(5px);box-shadow:0 3px 0 #b8400f}
+.btn.sec{background:#fff;color:#ff6a1f;box-shadow:0 6px 0 #d8d8d8;font-size:18px;padding:12px 28px;margin-left:10px}
+#help{font-size:13px;opacity:.9;margin-top:14px;text-shadow:0 1px 4px rgba(0,0,0,.5);line-height:1.5}
+#help kbd{background:rgba(255,255,255,.2);padding:1px 7px;border-radius:6px;font-family:inherit}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#hud.on{display:block}
+.posbox{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));font-style:italic;text-shadow:0 4px 0 #c2410c,0 8px 16px rgba(0,0,0,.4);line-height:.9}
+.posbox #pos{font-size:clamp(64px,13vw,120px);font-weight:900;color:#ffd33d}
+.posbox #pos-suf{font-size:clamp(22px,4vw,36px);font-weight:900;color:#fff}
+.lapbox{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));background:rgba(0,0,0,.35);border-radius:14px;padding:8px 14px;font-size:18px;font-weight:900;backdrop-filter:blur(4px)}
+.lapbox b{color:#ffd33d;font-size:24px}
+.lapbox span{display:block;font-size:13px;opacity:.9;font-weight:400}
+.itembox{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-size:40px;backdrop-filter:blur(4px);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.itembox.roll{animation:roll .3s linear infinite}
+@keyframes roll{0%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}
+.spdbox{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));text-align:right;font-style:italic;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.spdbox #spd{font-size:clamp(40px,8vw,72px);font-weight:900}
+.spdbox small{font-size:16px;font-weight:700;opacity:.9}
+#mini{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:150px;height:120px;background:rgba(0,0,0,.28);border-radius:14px;backdrop-filter:blur(4px)}
+.timebox{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 130px);right:max(14px,env(safe-area-inset-right));font-weight:900;font-size:18px;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
+.driftbar{position:absolute;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 24px);transform:translateX(-50%);width:200px;height:10px;border-radius:6px;background:rgba(0,0,0,.35);overflow:hidden;transition:opacity .2s}
+.driftbar div{height:100%;width:0;background:#4fd8ff;transition:width .05s}
+#cd{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:clamp(90px,24vw,220px);font-weight:900;font-style:italic;color:#ffd33d;text-shadow:0 8px 0 #c2410c,0 16px 40px rgba(0,0,0,.45);pointer-events:none}
+#cd.on{display:flex;animation:pop .9s ease-out infinite}
+@keyframes pop{0%{transform:scale(.6);opacity:0}20%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+#toast{position:fixed;top:22%;left:50%;transform:translate(-50%,-50%) scale(.8);font-size:clamp(28px,6vw,56px);font-weight:900;font-style:italic;color:#fff;text-shadow:0 4px 0 #ff6a1f,0 10px 30px rgba(0,0,0,.4);opacity:0;transition:all .25s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#touch{position:fixed;inset:0;display:none;pointer-events:none}
+#touch.on{display:block}
+#touch button{position:absolute;pointer-events:auto;border:0;border-radius:50%;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.6);color:#fff;font:900 22px inherit;backdrop-filter:blur(3px);font-family:inherit}
+#touch button:active{background:rgba(255,255,255,.5)}
+#tl{left:max(16px,env(safe-area-inset-left));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 120px);width:86px;height:86px}
+#tr{left:calc(max(16px,env(safe-area-inset-left)) + 100px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 120px);width:86px;height:86px}
+#td{right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 120px);width:96px;height:96px;background:rgba(79,216,255,.35)!important}
+#ti{right:calc(max(16px,env(safe-area-inset-right)) + 110px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 136px);width:72px;height:72px;background:rgba(255,211,61,.4)!important}
+#tb{right:calc(max(16px,env(safe-area-inset-right)) + 30px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 230px);width:56px;height:56px;font-size:14px}
+#results{background:linear-gradient(180deg,rgba(20,40,80,.7),rgba(255,106,31,.6));padding:24px}
+#results .card{background:rgba(255,255,255,.95);color:#222;border-radius:26px;padding:26px 30px;min-width:min(92vw,460px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#res-pos{font-size:clamp(40px,9vw,72px);font-weight:900;font-style:italic;color:#ff6a1f;line-height:1}
+#res-sub{color:#555;margin:6px 0 16px}
+#res-table div{display:flex;gap:12px;align-items:center;padding:7px 10px;border-radius:10px;font-size:17px}
+#res-table div.me{background:#fff3e8;font-weight:900}
+#res-table span{width:26px;font-weight:900;color:#ff6a1f}#res-table b{flex:1;text-align:left}#res-table em{font-style:normal;font-variant-numeric:tabular-nums;color:#555}
+#res-laps{font-size:12px;color:#777;margin-top:10px}
+#mute{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(calc(-50% + 120px));z-index:5;background:rgba(0,0,0,.35);border:0;color:#fff;font-size:20px;width:42px;height:42px;border-radius:50%;cursor:pointer}
+@media (max-width:640px){.lapbox{font-size:14px;padding:6px 10px}.lapbox b{font-size:18px}.lapbox span{display:none}#mini{width:96px;height:76px}.timebox{top:calc(max(12px,env(safe-area-inset-top)) + 84px);font-size:14px}.itembox{width:60px;height:60px;font-size:30px;border-radius:16px}#mute{transform:translateX(calc(-50% + 70px));width:34px;height:34px;font-size:16px}.credit{display:none}}
+.credit{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-size:11px;opacity:.75;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="speedlines"></div>
+<button id="mute" aria-label="Sonido">🔊</button>
+
+<div id="title" class="screen on">
+  <div class="top"><img class="wm" src="wordmark.png" alt="DUCKY">
+  <h1>KART <span>· La Paz GP</span></h1>
+  <p class="sub">Elige piloto · 3 vueltas por el Malecón · derrapa para turbo</p></div>
+  <div class="bottom"><div id="chars"></div>
+  <button class="btn" id="play">¡A CORRER!</button>
+  <div id="help">
+    <span class="kb"><kbd>←</kbd><kbd>→</kbd> dirección · <kbd>↑</kbd> acelerar · <kbd>Espacio</kbd> derrapar (mantén y suelta = turbo) · <kbd>E</kbd> usar item · también con control</span>
+  </div></div>
+</div>
+
+<div id="hud">
+  <div class="lapbox">VUELTA <b id="lap">1/3</b><span>Malecón de La Paz</span></div>
+  <div class="itembox" id="item"></div>
+  <canvas id="mini" width="300" height="240"></canvas>
+  <div class="timebox" id="time">0:00.0</div>
+  <div class="posbox"><span id="pos">6</span><span id="pos-suf">to</span></div>
+  <div class="spdbox"><span id="spd">0</span><br><small>km/h</small></div>
+  <div class="driftbar"><div id="drift"></div></div>
+</div>
+<div id="cd"></div>
+<div id="toast"></div>
+
+<div id="touch">
+  <button id="tl">◀</button><button id="tr">▶</button>
+  <button id="td">DRIFT</button><button id="ti">ITEM</button><button id="tb">FRENO</button>
+</div>
+
+<div id="results" class="screen">
+  <div class="card">
+    <div id="res-pos">1er lugar</div>
+    <div id="res-sub"></div>
+    <div id="res-table"></div>
+    <div id="res-laps"></div>
+    <div style="margin-top:16px"><button class="btn" id="again" style="font-size:22px;padding:12px 30px">Otra vez</button><button class="btn sec" id="menu">Menú</button></div>
+  </div>
+</div>
+<div class="credit">DUCKY KART · hecho en casa por la familia HV · La Paz, B.C.S.</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
