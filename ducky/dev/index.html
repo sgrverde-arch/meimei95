@@ -9,11 +9,13 @@
 <meta property="og:title" content="DUCKY KART · La Paz Grand Prix">
 <meta property="og:description" content="Carreras arcade 3D por el Malecón de La Paz. Derrapa, turbo, plátanos y helado. Juega en tu navegador.">
 <meta property="og:image" content="og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#7fd3ff;font-family:"Arial Rounded MT Bold","Nunito","Segoe UI",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{height:100%;overflow:hidden;background:#7fd3ff;font-family:"Fredoka","Arial Rounded MT Bold","Nunito","Segoe UI",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #speedlines{position:fixed;inset:-10%;pointer-events:none;opacity:0;transition:opacity .25s;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,0) 0deg 3deg,rgba(255,255,255,.55) 3.4deg 4.2deg,rgba(255,255,255,0) 4.6deg 9deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 36%,#000 78%);mask:radial-gradient(circle at 50% 50%,transparent 36%,#000 78%);animation:spin 1.2s linear infinite}
 @keyframes spin{to{transform:rotate(9deg)}}
@@ -23,7 +25,8 @@ html,body{height:100%;overflow:hidden;background:#7fd3ff;font-family:"Arial Roun
 #title .top{display:flex;flex-direction:column;align-items:center}
 #title .bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center}
 #title img.wm{width:min(60vw,420px);filter:drop-shadow(0 6px 0 #ff6a1f) drop-shadow(0 10px 24px rgba(0,0,0,.35));image-rendering:pixelated}
-#title h1{font-size:clamp(28px,6vw,64px);letter-spacing:.04em;color:#fff;text-shadow:0 4px 0 #c2410c,0 8px 20px rgba(0,0,0,.4);margin-top:6px;font-style:italic}
+.disp{font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;font-style:normal}
+#title h1{font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;font-size:clamp(30px,6.4vw,70px);letter-spacing:.02em;color:#fff;-webkit-text-stroke:2px #1a0f08;paint-order:stroke fill;text-shadow:0 5px 0 #c2410c,0 10px 24px rgba(0,0,0,.4);margin-top:6px}
 #title h1 span{color:#ffd33d}
 #title p.sub{font-size:clamp(14px,2.4vw,20px);opacity:.95;text-shadow:0 2px 6px rgba(0,0,0,.4);margin:4px 0 18px}
 #chars{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:900px}
@@ -34,33 +37,35 @@ html,body{height:100%;overflow:hidden;background:#7fd3ff;font-family:"Arial Roun
 .char b{display:block;font-size:20px}
 .char small{display:block;font-size:11px;color:#555;line-height:1.25;min-height:28px;margin:3px 0 5px}
 .char .st{display:flex;gap:4px}.char .st i{display:block;flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff6a1f calc(var(--v) * 88%),#e5e5e5 0)}
-.btn{margin-top:12px;background:#ff6a1f;color:#fff;border:0;font:900 clamp(22px,4vw,34px)/1 inherit;padding:16px 46px;border-radius:40px;box-shadow:0 8px 0 #b8400f,0 14px 24px rgba(0,0,0,.3);cursor:pointer;letter-spacing:.04em;font-style:italic;font-family:inherit}
+.btn{margin-top:12px;background:linear-gradient(180deg,#ff8a3d,#ff6a1f);color:#fff;border:0;font:400 clamp(22px,4vw,34px)/1 "Lilita One","Arial Black",Impact,sans-serif;padding:16px 46px;border-radius:40px;box-shadow:0 8px 0 #b8400f,0 14px 24px rgba(0,0,0,.3);cursor:pointer;letter-spacing:.04em;-webkit-text-stroke:1px rgba(0,0,0,.35);paint-order:stroke fill}
 .btn:active{transform:translateY(5px);box-shadow:0 3px 0 #b8400f}
 .btn.sec{background:#fff;color:#ff6a1f;box-shadow:0 6px 0 #d8d8d8;font-size:18px;padding:12px 28px;margin-left:10px}
 #help{font-size:13px;opacity:.9;margin-top:14px;text-shadow:0 1px 4px rgba(0,0,0,.5);line-height:1.5}
 #help kbd{background:rgba(255,255,255,.2);padding:1px 7px;border-radius:6px;font-family:inherit}
 #hud{position:fixed;inset:0;pointer-events:none;display:none;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 #hud.on{display:block}
-.posbox{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));font-style:italic;text-shadow:0 4px 0 #c2410c,0 8px 16px rgba(0,0,0,.4);line-height:.9}
-.posbox #pos{font-size:clamp(64px,13vw,120px);font-weight:900;color:#ffd33d}
-.posbox #pos-suf{font-size:clamp(22px,4vw,36px);font-weight:900;color:#fff}
-.lapbox{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));background:rgba(0,0,0,.35);border-radius:14px;padding:8px 14px;font-size:18px;font-weight:900;backdrop-filter:blur(4px)}
-.lapbox b{color:#ffd33d;font-size:24px}
-.lapbox span{display:block;font-size:13px;opacity:.9;font-weight:400}
-.itembox{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-size:40px;backdrop-filter:blur(4px);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.posbox{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));font-family:"Lilita One","Arial Black",Impact,sans-serif;line-height:.85;-webkit-text-stroke:4px #1a0f08;paint-order:stroke fill;text-shadow:0 6px 0 #1a0f08,0 10px 20px rgba(0,0,0,.4);transform:skewX(-6deg)}
+.posbox #pos{font-size:clamp(74px,15vw,150px);color:#fff}
+.posbox #pos-suf{font-size:clamp(24px,4.5vw,42px);color:#fff}
+.posbox[data-rank="1"] #pos{color:#ffd33d}.posbox[data-rank="2"] #pos{color:#dfe6ee}.posbox[data-rank="3"] #pos{color:#f2a35e}
+.lapbox{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(235,235,240,.95));color:#1a1a1a;border-radius:16px;padding:8px 16px 8px 14px;font-size:17px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.2);font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+.lapbox b{color:#ff6a1f;font-size:26px;font-weight:400}
+.lapbox span{display:block;font-size:12px;opacity:.7;font-weight:600;font-family:"Fredoka",sans-serif}
+.itembox{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:84px;height:84px;border-radius:24px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.45),rgba(255,255,255,.12) 70%);border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:44px;backdrop-filter:blur(6px);box-shadow:0 0 0 3px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.3),inset 0 -6px 12px rgba(0,0,0,.15)}
+.itembox.has{border-color:#ffd33d;box-shadow:0 0 0 3px rgba(0,0,0,.25),0 0 24px rgba(255,211,61,.8),0 8px 20px rgba(0,0,0,.3)}
 .itembox.roll{animation:roll .3s linear infinite}
 @keyframes roll{0%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}
-.spdbox{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));text-align:right;font-style:italic;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.spdbox #spd{font-size:clamp(40px,8vw,72px);font-weight:900}
-.spdbox small{font-size:16px;font-weight:700;opacity:.9}
-#mini{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:150px;height:120px;background:rgba(0,0,0,.28);border-radius:14px;backdrop-filter:blur(4px)}
-.timebox{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 130px);right:max(14px,env(safe-area-inset-right));font-weight:900;font-size:18px;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
-.driftbar{position:absolute;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 24px);transform:translateX(-50%);width:200px;height:10px;border-radius:6px;background:rgba(0,0,0,.35);overflow:hidden;transition:opacity .2s}
+.spdbox{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));text-align:right;font-family:"Lilita One","Arial Black",Impact,sans-serif;-webkit-text-stroke:3px #1a0f08;paint-order:stroke fill;text-shadow:0 4px 0 #1a0f08,0 8px 16px rgba(0,0,0,.35);transform:skewX(-6deg);line-height:.9}
+.spdbox #spd{font-size:clamp(44px,8.5vw,84px);font-variant-numeric:tabular-nums}
+.spdbox small{font-size:18px;opacity:.95;-webkit-text-stroke:2px #1a0f08}
+#mini{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:150px;height:120px;background:rgba(10,20,40,.35);border-radius:16px;backdrop-filter:blur(6px);border:3px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.timebox{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 134px);right:max(14px,env(safe-area-inset-right));font-size:18px;background:rgba(255,255,255,.95);color:#1a1a1a;padding:5px 12px;border-radius:10px;font-variant-numeric:tabular-nums;font-family:"Lilita One","Arial Black",Impact,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.driftbar{position:absolute;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 28px);transform:translateX(-50%);width:220px;height:12px;border-radius:8px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.7);overflow:hidden;transition:opacity .2s}
 .driftbar div{height:100%;width:0;background:#4fd8ff;transition:width .05s}
-#cd{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:clamp(90px,24vw,220px);font-weight:900;font-style:italic;color:#ffd33d;text-shadow:0 8px 0 #c2410c,0 16px 40px rgba(0,0,0,.45);pointer-events:none}
-#cd.on{display:flex;animation:pop .9s ease-out infinite}
+#cd{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:clamp(110px,26vw,260px);font-family:"Lilita One","Arial Black",Impact,sans-serif;color:#ffd33d;-webkit-text-stroke:6px #1a0f08;paint-order:stroke fill;text-shadow:0 10px 0 #1a0f08,0 20px 50px rgba(0,0,0,.45);pointer-events:none}
+#cd.on{display:flex}#cd.pop{animation:pop .9s ease-out 1}
 @keyframes pop{0%{transform:scale(.6);opacity:0}20%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
-#toast{position:fixed;top:22%;left:50%;transform:translate(-50%,-50%) scale(.8);font-size:clamp(28px,6vw,56px);font-weight:900;font-style:italic;color:#fff;text-shadow:0 4px 0 #ff6a1f,0 10px 30px rgba(0,0,0,.4);opacity:0;transition:all .25s;pointer-events:none}
+#toast{position:fixed;top:22%;left:50%;transform:translate(-50%,-50%) scale(.8);font-size:clamp(32px,7vw,68px);font-family:"Lilita One","Arial Black",Impact,sans-serif;color:#fff;-webkit-text-stroke:3px #1a0f08;paint-order:stroke fill;text-shadow:0 6px 0 #ff6a1f,0 12px 30px rgba(0,0,0,.4);opacity:0;transition:all .25s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #touch{position:fixed;inset:0;display:none;pointer-events:none}
 #touch.on{display:block}
@@ -73,7 +78,7 @@ html,body{height:100%;overflow:hidden;background:#7fd3ff;font-family:"Arial Roun
 #tb{right:calc(max(16px,env(safe-area-inset-right)) + 30px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 230px);width:56px;height:56px;font-size:14px}
 #results{background:linear-gradient(180deg,rgba(20,40,80,.7),rgba(255,106,31,.6));padding:24px}
 #results .card{background:rgba(255,255,255,.95);color:#222;border-radius:26px;padding:26px 30px;min-width:min(92vw,460px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-#res-pos{font-size:clamp(40px,9vw,72px);font-weight:900;font-style:italic;color:#ff6a1f;line-height:1}
+#res-pos{font-size:clamp(40px,9vw,72px);font-family:"Lilita One","Arial Black",Impact,sans-serif;color:#ff6a1f;line-height:1}
 #res-sub{color:#555;margin:6px 0 16px}
 #res-table div{display:flex;gap:12px;align-items:center;padding:7px 10px;border-radius:10px;font-size:17px}
 #res-table div.me{background:#fff3e8;font-weight:900}
