@@ -488,7 +488,7 @@ legend{padding:0 4px;font-size:14px}
         <div class="c me"><b>Mei Mei <span class="tag">estás aquí</span></b>Arriba, tras la cortina roja. Asia a nuestro modo, coctelería de autor. Mar–Dom 5 – 11 pm.<br><a href="https://instagram.com/meimei.restaurant" target="_blank" rel="noopener">@meimei.restaurant</a></div>
         <div class="c"><b>made</b>Abajo. Pizza napolitana, sfincione, pastas, hummus, cócteles clásicos y vino. Mar–Dom 5 pm – 12 am.<br><a href="https://madepizzabar.com" target="_blank" rel="noopener">madepizzabar.com</a></div>
         <div class="c"><b>Paradiso</b>Panadería y café al lado. Masa madre, croissants, desayunos y brunch. Mar–Dom 7 am – 5 pm.<br><a href="https://instagram.com/paradiso.bakery" target="_blank" rel="noopener">@paradiso.bakery</a></div>
-        <div class="c"><b>Ducky</b>Helados, crepas, malteadas y café, todo en casa. Juegos de mesa y maquinitas gratis, a media cuadra.<br><a href="https://instagram.com/ducky_icecream" target="_blank" rel="noopener">@ducky_icecream</a></div>
+        <div class="c"><b>Ducky</b>Helados, crepas, malteadas y café, todo en casa. Juegos de mesa y maquinitas gratis, a media cuadra.<br><a href="https://ducky-kart.vercel.app" target="_blank" rel="noopener">Ducky Kart · juega</a> · <a href="https://instagram.com/ducky_icecream" target="_blank" rel="noopener">@ducky_icecream</a></div>
       </div>
     </div>
   </section>
@@ -658,6 +658,14 @@ Escriba HELP para ver los comandos.
         <li data-open="w-delivery" tabindex="0"><svg viewBox="0 0 16 16"><path d="M2 5h8v6H2z" fill="#fff9e6" stroke="#000"/><path d="M10 7h3l2 2v2h-5z" fill="#f8db21" stroke="#000"/></svg><span>Delivery…</span></li>
         <li data-open="w-visita" tabindex="0"><svg viewBox="0 0 16 16"><path d="M8 1c3 0 5 2 5 5 0 4-5 9-5 9S3 10 3 6c0-3 2-5 5-5z" fill="#f8db21" stroke="#000"/><circle cx="8" cy="6" r="2" fill="#e41f28"/></svg><span>Cómo llegar…</span></li>
       </ul></li>
+    <li class="m" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="6" width="3" height="8" fill="#e41f28" stroke="#000"/><rect x="5" y="4" width="3" height="10" fill="#f8db21" stroke="#000"/><rect x="9" y="7" width="3" height="7" fill="#039cca" stroke="#000"/><rect x="13" y="5" width="2" height="9" fill="#fff" stroke="#000"/></svg><span><u>F</u>amilia HV</span>
+      <ul>
+        <li data-href="https://madepizzabar.com" tabindex="0"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#ff0202" stroke="#000"/></svg><span>made pizza bar</span></li>
+        <li data-href="https://ducky-kart.vercel.app" tabindex="0"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#ff6a1f" stroke="#000"/></svg><span>Ducky Kart (juego)</span></li>
+        <li data-href="https://instagram.com/paradiso.bakery" tabindex="0"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#fff6e5" stroke="#000"/></svg><span>Paradiso Bakery</span></li>
+        <li data-open="w-familia" tabindex="0"><svg viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><path d="M5 4h6M5 6h6M5 8h6" stroke="#000"/></svg><span>La familia (ventana)</span></li>
+      </ul>
+    </li>
     <li data-open="w-about" tabindex="0"><svg viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#f8db21" stroke="#000"/><text x="5" y="12" font-size="11" font-weight="700" fill="#000">?</text></svg><span>A<u>y</u>uda</span></li>
     <li data-open="w-run" tabindex="0"><svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="5" width="10" height="6" fill="#fff" stroke="#808080"/><path d="M5 8h4" stroke="#000"/></svg><span><u>E</u>jecutar…</span></li>
     <li class="sep"></li>
@@ -773,6 +781,7 @@ function minw(w){w.classList.remove('open','active');w.dataset.min='1';renderTas
 function renderTasks(){tasks.innerHTML='';wins.filter(w=>w.classList.contains('open')||w.dataset.min).forEach(w=>{const b=document.createElement('button');b.textContent=w.dataset.title;b.className=w.classList.contains('active')&&w.classList.contains('open')?'on':'';b.onclick=()=>{if(w.classList.contains('active')&&w.classList.contains('open'))minw(w);else open(w.id)};tasks.appendChild(b)});}
 function dialog(title,msg){snd.ding();const w=document.getElementById('w-about');w.querySelector('.t').textContent=title;w.querySelector('.dlg').innerHTML='<p style="margin:6px auto 12px">'+msg+'</p><button class="btn primary" data-close>Aceptar</button>';open('w-about');}
 document.addEventListener('click',e=>{const xo=e.target.closest('[data-xopen]');if(xo){e.preventDefault();xgo(xo.dataset.xopen);open('w-pc');return;}
+ const hr=e.target.closest('[data-href]');if(hr){e.preventDefault();snd.click();window.open(hr.dataset.href,'_blank','noopener');smenu.classList.remove('on');start.classList.remove('on');return;}
  const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open);return;}
  const c=e.target.closest('[data-close]');if(c){close(c.closest('.win'));return;}
  const m=e.target.closest('[data-min]');if(m){minw(m.closest('.win'));return;}
