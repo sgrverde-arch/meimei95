@@ -273,7 +273,7 @@ form.f input[type=file]{font-size:16px}
 </div></section>
 
 <section class="s join" id="unete"><div class="wrap"><span class="k" data-i18n="join.k">Únete al equipo</span><h2 class="t" data-i18n="join.h">Cocina, barra, sala. <em>Gente que hace.</em></h2><p class="lead" data-i18n="join.p">No buscamos currículums perfectos; buscamos ganas, cuidado y buen humor. Cuéntanos quién eres y qué buscas. Leemos todo y contestamos siempre.</p><div class="join-why"><div><b data-i18n="jw1h">Cocina</b><span data-i18n="jw1">Masa, horno, salsas, pasta fresca.</span></div><div><b data-i18n="jw2h">Barra</b><span data-i18n="jw2">Cocteles clásicos, vino natural, sodas de la casa.</span></div><div><b data-i18n="jw3h">Sala</b><span data-i18n="jw3">Servicio cercano, sin guion.</span></div><div><b data-i18n="jw4h">La familia</b><span data-i18n="jw4">Cuatro puertas, una misma cuadra: crece entre ellas.</span></div></div>
-  <form class="f" id="jobform" data-kind="empleo" action="#" method="post" enctype="multipart/form-data" novalidate>
+  <form class="f" id="jobform" data-kind="empleo" action="https://formsubmit.co/hola@madepizzabar.com" method="POST" enctype="multipart/form-data" novalidate><input type="hidden" name="_template" value="table"><input type="hidden" name="_subject"><input type="hidden" name="_next"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <div><label data-i18n="fo.name">Nombre completo</label><input name="nombre" required></div>
     <div><label data-i18n="fo.tel">Teléfono / WhatsApp</label><input name="telefono" type="tel" required></div>
     <div><label data-i18n="fo.mail">Correo</label><input name="email" type="email" required></div>
@@ -291,7 +291,7 @@ form.f input[type=file]{font-size:16px}
 </div></section>
 
 <section class="s" id="aprende"><div class="wrap"><span class="k" data-i18n="learn.k">Aprende con nosotros</span><h2 class="t" data-i18n="learn.h">Prácticas <em>estudiantiles.</em></h2><p class="lead" data-i18n="learn.p">Si estudias gastronomía, hospitalidad, administración o diseño y quieres ver cómo se hace todo desde adentro —masa, servicio, barra, números— ven a hacer tus prácticas con la familia.</p>
-  <form class="f" id="internform" data-kind="practicas" action="#" method="post" enctype="multipart/form-data" novalidate>
+  <form class="f" id="internform" data-kind="practicas" action="https://formsubmit.co/hola@madepizzabar.com" method="POST" enctype="multipart/form-data" novalidate><input type="hidden" name="_template" value="table"><input type="hidden" name="_subject"><input type="hidden" name="_next"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <div><label data-i18n="fo.name">Nombre completo</label><input name="nombre" required></div>
     <div><label data-i18n="fo.tel">Teléfono / WhatsApp</label><input name="telefono" type="tel" required></div>
     <div><label data-i18n="fo.mail">Correo</label><input name="email" type="email" required></div>
@@ -342,10 +342,12 @@ function pick(){const y=window.scrollY+document.querySelector('.topbar').offsetH
 window.addEventListener('scroll',pick,{passive:true});window.addEventListener('resize',pick);pick();
 document.documentElement.style.setProperty('--tb',document.querySelector('.topbar').offsetHeight+'px');
 const sel=document.querySelector('.langsel');if(sel){const _sl=setLang;setLang=function(l){_sl(l);sel.value=l};sel.value=document.documentElement.lang;sel.addEventListener('change',e=>setLang(e.target.value))}})();
-// forms: counter + validation; endpoint = data-endpoint (Formspree/Netlify) — placeholder posts nothing
-const ENDPOINT='';
+const achica=async i=>{const a=i.files[0];if(!a||!/^image\//.test(a.type)||a.size<9e5)return;try{const u=URL.createObjectURL(a),m=new Image();await new Promise((o,x)=>{m.onload=o;m.onerror=x;m.src=u});const q=Math.min(1,2000/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*q;c.height=m.height*q;c.getContext('2d').drawImage(m,0,0,c.width,c.height);const b=await new Promise(o=>c.toBlob(o,'image/jpeg',.82));URL.revokeObjectURL(u);if(!b||b.size>=a.size||i.files[0]!==a)return;const d=new DataTransfer();d.items.add(new File([b],a.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}));i.files=d.files}catch(e){}};
+document.querySelectorAll('form.f [type=file]').forEach(i=>i.addEventListener('change',()=>achica(i)));
+addEventListener('pageshow',()=>document.querySelectorAll('form.f .send').forEach(b=>b.disabled=false));
+{const k=new URLSearchParams(location.search).get('enviado'),f=k&&document.querySelector('form.f[data-kind="'+(k==='practicas'?'practicas':'empleo')+'"]');if(f){f.querySelector('.ok').style.display='block';f.querySelector('.send').style.display='none';setTimeout(()=>f.querySelector('.ok').scrollIntoView({block:'center'}),600)}}
 document.querySelectorAll('form.f').forEach(f=>{const ta=f.querySelector('textarea');const n=f.querySelector('.count .n');ta.addEventListener('input',()=>{n.textContent=ta.value.length;n.style.color=ta.value.length>=400?'#111':'#FF0202'});
  f.addEventListener('submit',async e=>{e.preventDefault();let ok=true;f.querySelectorAll('[required]').forEach(i=>{const bad=!i.value||(i.minLength>0&&i.value.length<i.minLength);i.classList.toggle('bad',bad);if(bad)ok=false});f.querySelector('.err').style.display=ok?'none':'block';if(!ok)return;
-  if(ENDPOINT){try{await fetch(ENDPOINT+'?kind='+f.dataset.kind,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})}catch(x){}}
-  f.querySelector('.ok').style.display='block';f.querySelector('.send').style.display='none'})});
+  let p=0;f.querySelectorAll('[type=file]').forEach(i=>{if(i.files[0])p+=i.files[0].size});if(p>9.5e6){const r=f.querySelector('.err');r.textContent='Los archivos pesan demasiado: entre todos, menos de 9 MB.';r.style.display='block';return}
+  const E=f.elements;E._subject.value=(f.dataset.kind==='empleo'?'Solicitud de empleo':'Solicitud de prácticas')+' made · '+E.nombre.value+' · '+E.area.value;E._next.value=location.origin+'/?enviado='+f.dataset.kind+(f.dataset.kind==='empleo'?'#unete':'#aprende');f.querySelector('.send').disabled=true;f.submit()})});
 </script></body></html>
